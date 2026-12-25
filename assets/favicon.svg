@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Trans-Pacific Alliance">
+  <rect width="64" height="64" rx="8" fill="#2B2E33"/>
+  <g fill="#F05A28" transform="translate(32 32) skewX(-12) translate(-32 -32)">
+    <rect x="18" y="15" width="6.5" height="34"/>
+    <rect x="28.75" y="15" width="6.5" height="34"/>
+    <rect x="39.5" y="15" width="6.5" height="34"/>
+  </g>
+</svg>
