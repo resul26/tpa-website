@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>TPA design prototypes — Oversight-inspired set</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="shared/base.css">
+  <style>
+    body { background: #f6f6f6; }
+    .hero { padding: 4.5rem var(--pad) 2rem; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); max-width: 16ch; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; padding: 0 var(--pad) 4rem; width: min(1180px, 100%); margin: 0 auto; }
+    .card { background: #fff; border: 1px solid var(--line); padding: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; min-height: 220px; }
+    .card h2 { font-size: 1.25rem; }
+    .card p { color: var(--ink-soft); flex: 1; }
+    .note { padding: 0 var(--pad) 3rem; max-width: 70ch; color: var(--ink-mute); }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html"><span class="logo-mark"><span></span><span></span><span></span></span> TRANS-PACIFIC ALLIANCE</a>
+  </header>
+  <section class="hero wrap">
+    <p class="kicker">Design prototypes</p>
+    <h1>Six TPA directions, one brand</h1>
+    <p>Each prototype keeps TPA orange, Plus Jakarta Sans, the three-bar mark, and the current professional tone. Oversight Supply is used only for section structure, interaction, and motion.</p>
+  </section>
+  <div class="grid">
+    <article class="card">
+      <p class="kicker">01</p>
+      <h2>Cinematic Pin</h2>
+      <p>Closest evolution of the live site: pinned scroll-scrubbed hero, glass panels, charcoal metrics.</p>
+      <a class="btn btn-primary" href="01-cinematic-pin/index.html">Open prototype</a>
+    </article>
+    <article class="card">
+      <p class="kicker">02</p>
+      <h2>Editorial Clarity</h2>
+      <p>Light consulting layout with a split hero, corner-marked photography, and hairline metrics.</p>
+      <a class="btn btn-primary" href="02-editorial-clarity/index.html">Open prototype</a>
+    </article>
+    <article class="card">
+      <p class="kicker">03</p>
+      <h2>Process Rail</h2>
+      <p>Numbered differentiator cards and photographic sector panels on TPA white and charcoal.</p>
+      <a class="btn btn-primary" href="03-process-rail/index.html">Open prototype</a>
+    </article>
+    <article class="card">
+      <p class="kicker">04</p>
+      <h2>Capability Index</h2>
+      <p>Split photographic hero and an interactive industry index with hairline rows.</p>
+      <a class="btn btn-primary" href="04-capability-index/index.html">Open prototype</a>
+    </article>
+    <article class="card">
+      <p class="kicker">05</p>
+      <h2>Network Hubs</h2>
+      <p>Charcoal opening with a right-aligned hub list, then numbered city chapters for Panama, Santiago, and Buenos Aires.</p>
+      <a class="btn btn-primary" href="05-network-hubs/index.html">Open prototype</a>
+    </article>
+    <article class="card">
+      <p class="kicker">06</p>
+      <h2>Why Story</h2>
+      <p>Why TPA as a calm chapter story, with an in-view standards marquee and sticky chapter nav.</p>
+      <a class="btn btn-primary" href="06-why-story/index.html">Open prototype</a>
+    </article>
+  </div>
+  <p class="note">Serve this folder with <code>python3 -m http.server</code> from the repository root, then open <code>/prototypes/</code>. These files are prototypes only and are not the live site.</p>
+</body>
+</html>
