@@ -1,0 +1,14 @@
+
+.hero-trust { position:relative; min-height: calc(100vh - var(--header-h)); color:#fff; display:grid; align-items:end; }
+.hero-trust-media { position:absolute; inset:0; background-image:url("../assets/hero-poster.jpg"); }
+.hero-trust-media::after { content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(20,22,26,.25), rgba(20,22,26,.72)); }
+.hero-trust-copy { position:relative; z-index:1; padding: 4rem var(--pad) 3rem; max-width: 46rem; }
+.hero-trust h1 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); }
+.cred-float { display:flex; flex-wrap:wrap; gap:.45rem; margin: 1rem 0 1.2rem; }
+.cred-float span { border:1px solid rgba(255,255,255,.45); padding:.35rem .65rem; font-size:.75rem; letter-spacing:.08em; }
+.cred-ledger { list-style:none; padding:0; margin:1.2rem 0; display:grid; gap:.55rem; }
+.cred-ledger li { display:grid; grid-template-columns: 16rem 1fr; gap:1rem; padding: .9rem 0; border-top:1px solid var(--line); }
+.cred-ledger strong { font-family: var(--font-display); color: var(--accent); }
+.split { display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center; }
+.bridge-media { min-height: 300px; background-image:url("../assets/bridge-poster.jpg"); }
+@media (max-width: 800px) { .cred-ledger li, .split { grid-template-columns:1fr; } }

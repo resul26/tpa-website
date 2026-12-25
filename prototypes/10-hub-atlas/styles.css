@@ -1,0 +1,14 @@
+
+.hero-atlas { display:grid; grid-template-columns: .9fr 1.1fr; min-height: calc(100vh - var(--header-h)); }
+.hero-atlas-copy { padding: clamp(2rem,6vw,5rem) var(--pad); display:flex; flex-direction:column; justify-content:center; background: var(--panel); color:#fff; }
+.hero-atlas h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
+.hero-atlas-media { min-height: 420px; background-image:url("../assets/hero-poster.jpg"); }
+.atlas { display:grid; grid-template-columns: .9fr 1.1fr; gap: 2rem; }
+.hub-list { display:grid; gap:.6rem; }
+.hub { text-align:left; border:1px solid var(--line); background:#fff; padding: 1rem; cursor:pointer; transition: transform var(--dur-press) var(--ease-out), border-color var(--dur) var(--ease-out); }
+.hub:active { transform: scale(0.97); }
+.hub[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.hub span { display:block; color: var(--ink-mute); font-size:.9rem; }
+.atlas-pane { background: var(--paper-soft); padding: 1.5rem; min-height: 240px; }
+.bridge-media { min-height: 320px; margin-top: 1.2rem; background-image:url("../assets/bridge-poster.jpg"); }
+@media (max-width: 860px) { .hero-atlas, .atlas { grid-template-columns: 1fr; } }

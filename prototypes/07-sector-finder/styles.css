@@ -1,0 +1,11 @@
+
+.hero-find { display:grid; grid-template-columns: 1.05fr .95fr; min-height: calc(100vh - var(--header-h)); }
+.hero-find-copy { padding: clamp(2rem,6vw,5rem) var(--pad); display:flex; flex-direction:column; justify-content:center; }
+.hero-find h1 { font-size: clamp(2.3rem, 5vw, 4.2rem); max-width: 12ch; }
+.lede { font-family: var(--font-display); font-weight: 600; }
+.hero-find-media { min-height: 420px; background-image:url("../assets/hero-poster.jpg"); }
+.chip-row { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.2rem; }
+.finder-pane { background: var(--paper-soft); padding: 1.6rem; min-height: 220px; }
+.split { display:grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items:center; }
+.bridge-media { min-height: 320px; background-image:url("../assets/bridge-poster.jpg"); }
+@media (max-width: 860px) { .hero-find, .split { grid-template-columns: 1fr; } .hero-find-media { min-height: 240px; } }

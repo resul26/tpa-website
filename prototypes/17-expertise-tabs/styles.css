@@ -1,0 +1,11 @@
+
+.hero-tabs { position:relative; min-height: calc(100vh - var(--header-h)); color:#fff; display:grid; align-items:center; }
+.hero-tabs-media { position:absolute; inset:0; background-image:url("../assets/hero-poster.jpg"); }
+.hero-tabs-media::after { content:""; position:absolute; inset:0; background: rgba(20,22,26,.5); }
+.hero-tabs-copy { position:relative; z-index:1; padding: 3rem var(--pad); max-width: 42rem; }
+.hero-tabs h1 { font-size: clamp(2.3rem, 5vw, 4.1rem); }
+.chip-row { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom: 1rem; }
+.tab-pane { min-height: 180px; padding: 1.2rem 0; }
+.split { display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center; }
+.bridge-media { min-height: 280px; background-image:url("../assets/bridge-poster.jpg"); }
+@media (max-width: 800px) { .split { grid-template-columns: 1fr; } }
