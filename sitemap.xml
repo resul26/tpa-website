@@ -2,28 +2,53 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://transpacificalliance.com/index.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://transpacificalliance.com/index.html"/>
+    <loc>https://transpacificalliance.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transpacificalliance.com/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://transpacificalliance.com/es.html"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://transpacificalliance.com/pt.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://transpacificalliance.com/zh.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://transpacificalliance.com/index.html"/>
-    <lastmod>2026-10-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://transpacificalliance.com/"/>
+    <lastmod>2026-12-25</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://transpacificalliance.com/es.html</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://transpacificalliance.com/pt.html</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://transpacificalliance.com/zh.html</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://transpacificalliance.com/why-tpa.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transpacificalliance.com/why-tpa.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://transpacificalliance.com/why-tpa-es.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://transpacificalliance.com/why-tpa-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://transpacificalliance.com/why-tpa-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://transpacificalliance.com/why-tpa.html"/>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://transpacificalliance.com/why-tpa-es.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://transpacificalliance.com/why-tpa-pt.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://transpacificalliance.com/why-tpa-zh.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>
