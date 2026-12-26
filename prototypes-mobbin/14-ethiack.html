@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 Ethiack — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:"IBM Plex Mono",ui-monospace,monospace;background:#07110a;color:#b6f5c3;
+background-image:linear-gradient(rgba(40,90,50,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(40,90,50,.18) 1px, transparent 1px);
+background-size:24px 24px}
+header{display:flex;justify-content:space-between;padding:1rem 4vw;border-bottom:1px solid #1d3a24}
+.hero{padding:2rem 4vw}
+h1{font-family:"Share Tech Mono",monospace;font-size:clamp(1.8rem,4vw,3rem);color:#e8ffe9;margin:0 0 .6rem}
+.term{border:1px solid #2f6a3c;background:rgba(0,0,0,.45);padding:1rem}
+label{display:flex;gap:.6rem;align-items:flex-start;margin:.45rem 0;cursor:pointer}
+#status{color:#f0c14a;margin-top:.8rem}
+.partners{list-style:none;padding:1rem 4vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners{background:#eef6ef}
+.partners img{height:32px;width:auto}
+footer{padding:1.2rem 4vw;color:#7aa}
+a{color:#f0c14a}
+:focus-visible{outline:2px solid #f0c14a;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><span>TPA://QC-TRACE</span><a href="mailto:ashton@transpacificalliance.com">RFP</a></header>
+<section class="hero">
+  <h1>100% traceability checklist</h1>
+  <p>Published TPA quality work products. Check each item your package already holds.</p>
+  <form class="term" id="audit">
+    <label><input type="checkbox"> Raw material sourcing visibility</label>
+    <label><input type="checkbox"> Mill Test Reports (MTRs)</label>
+    <label><input type="checkbox"> PQR / WPS evaluation</label>
+    <label><input type="checkbox"> Welder Performance Qualifications (WPQ)</label>
+    <label><input type="checkbox"> NDT procedures</label>
+    <label><input type="checkbox"> ITP review</label>
+    <label><input type="checkbox"> Shop surveillance</label>
+    <label><input type="checkbox"> ASME · AWS · ISO · NACE alignment from day one</label>
+    <p id="status">0 / 8 items marked</p>
+  </form>
+  <p>Credentials: NACE / AMPP CIP Level 3 · API 510 · API 570 · CSWIP 3.2 · CSWIP RI · CSWIP AUT</p>
+</section>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+const form=document.getElementById('audit');
+const status=document.getElementById('status');
+form.addEventListener('change',()=>{
+  const boxes=[...form.querySelectorAll('input')];
+  const n=boxes.filter(b=>b.checked).length;
+  status.textContent=n+' / '+boxes.length+' items marked';
+});
+</script>
+</body>
+</html>

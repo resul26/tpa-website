@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 Raycast — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:Inter,system-ui,sans-serif;background:#14110f;color:#f4efe8;
+background-image:radial-gradient(ellipse at 50% 0%, rgba(255,122,61,.35), transparent 45%)}
+header{display:flex;justify-content:space-between;padding:1rem 5vw}
+.hero{min-height:82vh;display:grid;place-items:center;padding:2rem 5vw}
+h1{text-align:center;margin:0 0 1rem}
+.palette{width:min(640px,100%);background:rgba(30,26,24,.72);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden}
+.palette input{width:100%;border:0;background:transparent;color:#fff;padding:1rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.item{display:flex;justify-content:space-between;width:100%;border:0;background:transparent;color:inherit;padding:.8rem 1rem;cursor:pointer;text-align:left}
+.item[aria-selected=true],.item:hover{background:rgba(255,122,61,.18)}
+kbd{font-size:.75rem;opacity:.7}
+#pick{width:min(640px,100%);margin-top:1rem;min-height:3rem}
+.partners{list-style:none;padding:1rem 5vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners{background:#f4efe8}
+.partners img{height:32px;width:auto}
+footer{padding:1.2rem 5vw;color:#b8aea4}
+a{color:#ffb089}
+:focus-visible{outline:2px solid #ff7a3d;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><strong>TPA</strong><button type="button" id="openk" style="background:transparent;border:1px solid #665;color:inherit;padding:.35rem .6rem;cursor:pointer">⌘K</button></header>
+<section class="hero">
+  <div>
+    <h1>Capability browser</h1>
+    <div class="palette" id="pal">
+      <input id="q" placeholder="Search sectors, hubs, standards…" autocomplete="off">
+      <div id="list"></div>
+    </div>
+    <p id="pick">Press ⌘K or Ctrl+K, then choose a published TPA capability.</p>
+  </div>
+</section>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="mailto:ashton@transpacificalliance.com">Submit RFP</a> · <a href="index.html">Gallery</a></footer>
+<script>
+const items=[
+  ["Mining & Minerals","Structural steelwork, industrial structures and mining infrastructure."],
+  ["Oil & Gas","Pressure vessels, process-related fabrication and industrial structures, subject to partner capabilities."],
+  ["Infrastructure","Bridges, structural steel and construction components."],
+  ["Industrial Facilities","Steel fabrication, industrial buildings and modular structures."],
+  ["Energy","Selected industrial fabrication and infrastructure packages."],
+  ["Panama City","Central American logistics & commercial gateway"],
+  ["Santiago de Chile","Mining & infrastructure project hub"],
+  ["Buenos Aires","Shale oil & gas (Vaca Muerta) & mining hub"],
+  ["ASME AWS ISO NACE","100% international standards alignment"]
+];
+const list=document.getElementById('list');
+const q=document.getElementById('q');
+function render(){
+  const v=q.value.toLowerCase();
+  list.innerHTML='';
+  items.filter(it=>it.join(' ').toLowerCase().includes(v)).forEach((it,i)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='item'; b.setAttribute('aria-selected', i===0?'true':'false');
+    b.innerHTML='<span>'+it[0]+'</span><kbd>↵</kbd>';
+    b.onclick=()=>{document.getElementById('pick').textContent=it[0]+' — '+it[1];};
+    list.appendChild(b);
+  });
+}
+q.addEventListener('input',render);
+document.getElementById('openk').onclick=()=>q.focus();
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault(); q.focus();}
+});
+render();
+</script>
+</body>
+</html>

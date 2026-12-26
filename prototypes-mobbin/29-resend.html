@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>29 Resend — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:Inter,system-ui,sans-serif;background:#09090b;color:#f4f4f5}
+header{display:flex;justify-content:space-between;padding:1rem 5vw}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:2rem 5vw;align-items:center}
+h1{font-size:clamp(2rem,4.5vw,3.4rem);letter-spacing:-.04em;margin:0 0 .8rem}
+.card{border:1px solid #27272a;border-radius:18px;padding:1.1rem;background:linear-gradient(180deg,#18181b,#09090b);box-shadow:0 0 0 1px rgba(255,255,255,.04), 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12)}
+.card label{display:block;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:#a1a1aa;margin-top:.6rem}
+.card input,.card textarea,.card select{width:100%;margin-top:.25rem;background:#09090b;border:1px solid #3f3f46;color:#fff;padding:.55rem;border-radius:8px}
+.preview{font-family:"IBM Plex Mono",monospace;font-size:.8rem;white-space:pre-wrap;background:#000;border-radius:10px;padding:.8rem;margin-top:.8rem;min-height:8rem}
+.partners{list-style:none;padding:1rem 5vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners{background:#f4f4f5}
+.partners img{height:32px;width:auto}
+footer{padding:1.2rem 5vw;color:#a1a1aa}
+a{color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong>TPA</strong><a href="index.html">Gallery</a></header>
+<section class="hero">
+  <div>
+    <h1>RFP email, previewed before it leaves.</h1>
+    <p>The live site routes every Contact and RFP control to Ashton’s inbox. This prototype keeps that path and shows the message first.</p>
+  </div>
+  <form class="card" id="rfp">
+    <label for="sector">Sector</label>
+    <select id="sector">
+      <option>Mining &amp; Minerals</option>
+      <option>Oil &amp; Gas</option>
+      <option>Infrastructure</option>
+      <option>Industrial Facilities</option>
+      <option>Energy</option>
+    </select>
+    <label for="notes">Project scope</label>
+    <textarea id="notes" rows="3" placeholder="Package description"></textarea>
+    <div class="preview" id="preview"></div>
+    <p><a id="send" href="mailto:ashton@transpacificalliance.com">Open mailto</a></p>
+  </form>
+</section>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED</footer>
+<script>
+function render(){
+  const sector=document.getElementById('sector').value;
+  const notes=document.getElementById('notes').value||'(scope to follow)';
+  const text='To: ashton@transpacificalliance.com\nSubject: RFP / Project Scope\n\nSector: '+sector+'\nScope: '+notes+'\nStandards: ASME, AWS, ISO, NACE';
+  document.getElementById('preview').textContent=text;
+  document.getElementById('send').href='mailto:ashton@transpacificalliance.com?subject='+encodeURIComponent('RFP / Project Scope')+'&body='+encodeURIComponent('Sector: '+sector+'\nScope: '+notes);
+}
+document.getElementById('sector').addEventListener('change',render);
+document.getElementById('notes').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>

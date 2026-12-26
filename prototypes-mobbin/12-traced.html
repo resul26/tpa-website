@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 Traced — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:"Source Sans 3",system-ui,sans-serif;background:#f4f7f4;color:#1d2a24}
+header{display:flex;justify-content:space-between;padding:1rem 5vw;background:#fff;border-bottom:1px solid #d5e0d8}
+.hero{padding:2.5rem 5vw 1rem}
+h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(2rem,4.5vw,3.4rem);margin:0 0 .6rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+.tags button{border:1px dashed #3d6b55;background:#e7f0ea;padding:.3rem .55rem;cursor:pointer;font-size:.8rem}
+.tags button[aria-pressed=true]{background:#1d2a24;color:#fff;border-style:solid}
+table{width:calc(100% - 10vw);margin:0 5vw 2rem;border-collapse:collapse;background:#fff}
+th,td{border:1px solid #d5e0d8;padding:.65rem .7rem;text-align:left;font-size:.92rem}
+th{background:#e7f0ea}
+tr.hide{display:none}
+.partners{list-style:none;padding:0 5vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners img{height:34px;width:auto}
+footer{padding:1.2rem 5vw;font-size:.85rem}
+:focus-visible{outline:2px solid #3d6b55;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){table{display:block;overflow:auto;width:auto;margin:0 4vw 2rem}}
+</style>
+</head>
+<body>
+<header><strong>TPA LAB LEDGER</strong><a href="mailto:ashton@transpacificalliance.com">Submit RFP</a></header>
+<section class="hero">
+  <h1>Specimen labels for published inspection credentials.</h1>
+  <p>Founded by a British Senior QA/QC Specialist. We resolve specification conflicts, review ITPs, evaluate PQR/WPS and WPQ, and audit quality long before steel is cut.</p>
+  <div class="tags" id="tags">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="nace" aria-pressed="false">NACE</button>
+    <button type="button" data-f="api" aria-pressed="false">API</button>
+    <button type="button" data-f="cswip" aria-pressed="false">CSWIP</button>
+    <button type="button" data-f="code" aria-pressed="false">ASME AWS ISO</button>
+  </div>
+</section>
+<table>
+  <thead><tr><th>Label</th><th>Role / alignment</th><th>Family</th></tr></thead>
+  <tbody>
+    <tr data-f="nace"><td>NACE / AMPP CIP Level 3</td><td>Senior Coating Inspector</td><td>NACE</td></tr>
+    <tr data-f="api"><td>API 510</td><td>Pressure Vessel Inspector</td><td>API</td></tr>
+    <tr data-f="api"><td>API 570</td><td>Piping Inspector</td><td>API</td></tr>
+    <tr data-f="cswip"><td>CSWIP 3.2</td><td>Senior Welding Inspector</td><td>CSWIP</td></tr>
+    <tr data-f="cswip"><td>CSWIP RI</td><td>Radiographic Interpretation</td><td>CSWIP</td></tr>
+    <tr data-f="cswip"><td>CSWIP AUT</td><td>Automated Ultrasonic Testing Data Interpretation</td><td>CSWIP</td></tr>
+    <tr data-f="code"><td>ASME · AWS · ISO · NACE</td><td>100% international standards alignment</td><td>Codes</td></tr>
+  </tbody>
+</table>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+document.querySelectorAll('#tags button').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('#tags button').forEach(b=>b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    const f=btn.dataset.f;
+    document.querySelectorAll('tbody tr').forEach(tr=>{
+      tr.classList.toggle('hide', f!=='all' && tr.dataset.f!==f);
+    });
+  };
+});
+</script>
+</body>
+</html>

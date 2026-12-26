@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 Ambi — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:Manrope,system-ui,sans-serif;background:#f4f5f7;color:#1b1d22}
+header{display:flex;justify-content:space-between;padding:1.2rem 5vw;align-items:center}
+header a{text-decoration:none}
+.hero{position:relative;min-height:88vh;display:grid;place-items:center;padding:4rem 5vw;overflow:hidden}
+h1{font-size:clamp(2.2rem,5.4vw,4.4rem);font-weight:800;letter-spacing:-.04em;text-align:center;max-width:14ch;margin:0;position:relative;z-index:2}
+.tile{position:absolute;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(20,30,50,.12);filter:blur(.2px);transition:transform .4s cubic-bezier(.22,1,.36,1), filter .4s}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile figcaption{position:absolute;left:.7rem;bottom:.6rem;background:rgba(255,255,255,.86);padding:.25rem .5rem;border-radius:999px;font-size:.7rem;font-weight:600}
+.t1{width:180px;height:140px;top:12%;left:6%}
+.t2{width:160px;height:200px;top:18%;right:8%}
+.t3{width:200px;height:130px;bottom:14%;left:10%}
+.t4{width:170px;height:170px;bottom:12%;right:12%}
+.tile:hover,.tile:focus-within{transform:translateY(-8px) scale(1.03);filter:none;z-index:3}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:2rem 5vw 4rem}
+.card{background:#fff;border-radius:24px;padding:1.3rem;border:1px solid #e6e8ee;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.card[aria-pressed=true]{transform:translateY(-6px);box-shadow:0 16px 40px rgba(20,30,50,.1)}
+.card h2{margin:.2rem 0 .5rem;font-size:1.15rem}
+.card p{margin:0;color:#5b6170;line-height:1.5}
+.band{padding:0 5vw 3rem}
+.metrics{display:flex;flex-wrap:wrap;gap:1.5rem}
+.metrics strong{display:block;font-size:1.8rem}
+.partners{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem}
+.partners img{height:36px;width:auto}
+.cta{display:inline-block;margin-top:1rem;background:#1b1d22;color:#fff;text-decoration:none;padding:.8rem 1.1rem;border-radius:999px}
+footer{padding:1.5rem 5vw;color:#5b6170;font-size:.85rem}
+:focus-visible{outline:2px solid #3b6cff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:900px){
+  .cards{grid-template-columns:1fr}
+  .tile{position:relative;top:auto;left:auto;right:auto;bottom:auto;width:100%;height:140px;margin:.4rem 0}
+  .hero{display:block;min-height:auto}
+  h1{margin:1rem 0 1.2rem;max-width:none}
+  .orbit{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <strong>Trans-Pacific Alliance</strong>
+  <a href="mailto:ashton@transpacificalliance.com">Submit RFP</a>
+</header>
+<section class="hero">
+  <div class="orbit">
+    <figure class="tile t1" tabindex="0"><img src="../assets/hubs-bg.jpg" alt="Structural steel fabrication shop floor"><figcaption>Steel</figcaption></figure>
+    <figure class="tile t2" tabindex="0"><img src="../assets/quality-bg.jpg" alt="Process plant pressure equipment"><figcaption>ASME U</figcaption></figure>
+    <figure class="tile t3" tabindex="0"><img src="../assets/hubs-bg-aerial.jpg" alt="Aerial view of an industrial process facility"><figcaption>Jiangsu · Guangdong</figcaption></figure>
+    <figure class="tile t4" tabindex="0"><img src="../assets/bridge-poster.jpg" alt="City skyline at dusk"><figcaption>LatAm hubs</figcaption></figure>
+  </div>
+  <h1>Qualified Asian capacity, held to Western inspection language.</h1>
+</section>
+<div class="cards" id="cards">
+  <button class="card" type="button" aria-pressed="true"><h2>Mining &amp; Minerals</h2><p>Structural steelwork, industrial structures and mining infrastructure.</p></button>
+  <button class="card" type="button" aria-pressed="false"><h2>Oil &amp; Gas</h2><p>Pressure vessels, process-related fabrication and industrial structures, subject to the capabilities and certifications of the selected manufacturing partner.</p></button>
+  <button class="card" type="button" aria-pressed="false"><h2>Infrastructure</h2><p>Bridges, structural steel and construction components.</p></button>
+</div>
+<section class="band">
+  <div class="metrics">
+    <div><strong>20+</strong>Years Oil &amp; Gas / Mining</div>
+    <div><strong>4</strong>EN · ZH · ES · PT</div>
+    <div><strong>100%</strong>ASME · AWS · ISO · NACE</div>
+  </div>
+  <a class="cta" href="mailto:ashton@transpacificalliance.com">Submit RFP / Project Scope</a>
+  <h2>In association with</h2>
+  <ul class="partners">
+    <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+    <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+    <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+    <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+    <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+    <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+    <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+  </ul>
+</section>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+document.querySelectorAll('#cards .card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    document.querySelectorAll('#cards .card').forEach(c=>c.setAttribute('aria-pressed','false'));
+    card.setAttribute('aria-pressed','true');
+  });
+});
+</script>
+</body>
+</html>

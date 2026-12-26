@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 Varsity — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:#f3f1ea;color:#111}
+header{display:flex;justify-content:space-between;padding:1rem 4vw;border-bottom:4px solid #111}
+h1{font-family:Archivo,sans-serif;text-transform:uppercase;font-size:clamp(2rem,6vw,4.6rem);margin:1.2rem 4vw;letter-spacing:-.03em}
+table{width:calc(100% - 8vw);margin:0 4vw 2rem;border-collapse:collapse}
+th,td{border-top:2px solid #111;border-bottom:2px solid #111;padding:.7rem .4rem;text-align:left;vertical-align:top}
+th{font-family:Archivo,sans-serif;text-transform:uppercase;font-size:.78rem;letter-spacing:.08em}
+tr.detail td{background:#fff;display:none}
+tr.open+tr.detail td{display:table-cell}
+button.rowbtn{border:0;background:transparent;font:inherit;cursor:pointer;text-align:left;padding:0;text-transform:uppercase}
+.partners{list-style:none;padding:0 4vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners img{height:32px;width:auto;filter:grayscale(1)}
+footer{padding:1rem 4vw;border-top:4px solid #111;font-size:.8rem;text-transform:uppercase}
+:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><strong>TPA / LEDGER</strong><a href="mailto:ashton@transpacificalliance.com">SUBMIT RFP</a></header>
+<h1>Institutional record</h1>
+<table>
+  <thead><tr><th>Code</th><th>Item</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td colspan="3"><button class="rowbtn" type="button" aria-expanded="false">M01 · Experience</button></td></tr>
+    <tr class="detail"><td>M01</td><td>Oil &amp; Gas / Mining; chambers of commerce</td><td>20+ years; 20+ years</td></tr>
+    <tr><td colspan="3"><button class="rowbtn" type="button" aria-expanded="false">M02 · Capacity</button></td></tr>
+    <tr class="detail"><td>M02</td><td>Shop floor, Jiangsu &amp; Guangdong</td><td>131,000 m²</td></tr>
+    <tr><td colspan="3"><button class="rowbtn" type="button" aria-expanded="false">M03 · Languages</button></td></tr>
+    <tr class="detail"><td>M03</td><td>English · Chinese · Spanish · Portuguese</td><td>4</td></tr>
+    <tr><td colspan="3"><button class="rowbtn" type="button" aria-expanded="false">M04 · Standards</button></td></tr>
+    <tr class="detail"><td>M04</td><td>ASME · AWS · ISO · NACE</td><td>100% alignment</td></tr>
+    <tr><td colspan="3"><button class="rowbtn" type="button" aria-expanded="false">M05 · Hubs</button></td></tr>
+    <tr class="detail"><td>M05</td><td>Panama City; Santiago de Chile; Buenos Aires</td><td>LatAm network</td></tr>
+  </tbody>
+</table>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+document.querySelectorAll('.rowbtn').forEach(btn=>{
+  btn.onclick=()=>{
+    const row=btn.closest('tr');
+    const open=row.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  };
+});
+</script>
+</body>
+</html>

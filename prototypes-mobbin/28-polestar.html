@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>28 Polestar — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:Outfit,system-ui,sans-serif;background:#f4f5f6;color:#1a1d21;font-weight:300}
+header{display:flex;justify-content:space-between;padding:1.4rem 8vw}
+.hero{padding:8vh 8vw 4vh}
+h1{font-weight:500;font-size:clamp(2.4rem,6vw,4.8rem);letter-spacing:-.04em;max-width:14ch;margin:0 0 1rem}
+.mark{display:inline-block;width:10px;height:10px;background:#c4a35a;margin-right:.4rem}
+.specs{padding:0 8vw 3rem}
+.specs button{width:100%;display:flex;justify-content:space-between;background:transparent;border:0;border-top:1px solid #cfd3d8;padding:1rem 0;cursor:pointer;font:inherit;text-align:left}
+.specs p{display:none;margin:0 0 1rem;max-width:46rem}
+.specs .open p{display:block}
+.partners{list-style:none;padding:0 8vw 2rem;display:flex;flex-wrap:wrap;gap:1.2rem}
+.partners img{height:32px;width:auto}
+footer{padding:1.4rem 8vw;color:#6b7280;font-size:.85rem}
+:focus-visible{outline:2px solid #c4a35a;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><strong>TPA</strong><a href="mailto:ashton@transpacificalliance.com">Submit RFP</a></header>
+<section class="hero">
+  <p><span class="mark"></span>International Industrial Representation</p>
+  <h1>Specified. Inspected. Commercially clear.</h1>
+  <p>Bridging Latin American industry with Asia’s manufacturing capabilities.</p>
+</section>
+<section class="specs" id="specs">
+  <div class="open"><button type="button" aria-expanded="true">Capacity <span>131,000 m²</span></button><p>Direct commercial access to 131,000 square meters of shop floor capacity in Jiangsu Province and Guangdong Province, China.</p></div>
+  <div><button type="button" aria-expanded="false">Standards <span>ASME AWS ISO NACE</span></button><p>Proposals, contracts, and execution frameworks aligned to ASME, AWS, ISO, and client specification requirements from day one.</p></div>
+  <div><button type="button" aria-expanded="false">Languages <span>4</span></button><p>English · Chinese · Spanish · Portuguese.</p></div>
+  <div><button type="button" aria-expanded="false">Hubs <span>LatAm</span></button><p>Panama City, Santiago de Chile, Buenos Aires.</p></div>
+</section>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+document.querySelectorAll('#specs button').forEach(btn=>{
+  btn.onclick=()=>{
+    const wrap=btn.parentElement;
+    const open=wrap.classList.contains('open');
+    document.querySelectorAll('#specs > div').forEach(d=>{
+      d.classList.remove('open');
+      d.querySelector('button').setAttribute('aria-expanded','false');
+    });
+    if(!open){wrap.classList.add('open'); btn.setAttribute('aria-expanded','true');}
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23 Vercel — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img,svg{max-width:100%;display:block}
+body{font-family:"Inter Tight",system-ui,sans-serif;background:#fff;color:#000;
+background-image:linear-gradient(#eee 1px, transparent 1px), linear-gradient(90deg, #eee 1px, transparent 1px);
+background-size:48px 48px}
+header{display:flex;justify-content:space-between;padding:1rem 5vw;background:#fff;border-bottom:1px solid #000}
+.hero{padding:2.5rem 5vw;background:rgba(255,255,255,.86)}
+h1{font-size:clamp(2.4rem,6vw,5rem);letter-spacing:-.06em;margin:0 0 1rem;font-weight:800}
+.cross{position:relative;border:1px solid #000;background:#fff;padding:1rem}
+.cross::before,.cross::after{content:"+";position:absolute;font-weight:800}
+.cross::before{top:-.7rem;left:-.45rem}
+.cross::after{bottom:-.85rem;right:-.4rem}
+.route{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem}
+.route button{border:1px solid #000;background:#fff;padding:.4rem .7rem;cursor:pointer}
+.route button[aria-pressed=true]{background:#000;color:#fff}
+#leg{margin-top:.8rem}
+.partners{list-style:none;padding:1rem 5vw 2rem;display:flex;flex-wrap:wrap;gap:1rem;background:#fff}
+.partners img{height:32px;width:auto}
+footer{padding:1.2rem 5vw;background:#fff;border-top:1px solid #000}
+:focus-visible{outline:2px solid #000;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><strong>TPA</strong><a href="mailto:ashton@transpacificalliance.com">RFP</a></header>
+<section class="hero">
+  <h1>Ship the package on a named corridor.</h1>
+  <div class="cross">
+    <svg viewBox="0 0 640 160" role="img" aria-label="Route from China fabrication hubs to Latin American commercial hubs">
+      <circle cx="80" cy="80" r="8" fill="#000"/>
+      <circle cx="240" cy="50" r="8" fill="#000"/>
+      <circle cx="400" cy="100" r="8" fill="#000"/>
+      <circle cx="560" cy="70" r="8" fill="#000"/>
+      <path id="path" d="M80 80 L240 50 L400 100 L560 70" fill="none" stroke="#000" stroke-width="2"/>
+      <text x="50" y="110" font-size="12">Jiangsu</text>
+      <text x="210" y="38" font-size="12">Guangdong</text>
+      <text x="360" y="128" font-size="12">Panama City</text>
+      <text x="500" y="58" font-size="12">Santiago / BA</text>
+    </svg>
+    <div class="route" id="route">
+      <button type="button" aria-pressed="true" data-l="Jiangsu Province and Guangdong Province hold the published 131,000 m² shop floor capacity.">Origin</button>
+      <button type="button" aria-pressed="false" data-l="Panama City — Central American logistics & commercial gateway.">Panama City</button>
+      <button type="button" aria-pressed="false" data-l="Santiago de Chile — Mining & infrastructure project hub.">Santiago</button>
+      <button type="button" aria-pressed="false" data-l="Buenos Aires — Shale oil & gas (Vaca Muerta) & mining hub.">Buenos Aires</button>
+    </div>
+    <p id="leg">Jiangsu Province and Guangdong Province hold the published 131,000 m² shop floor capacity.</p>
+  </div>
+</section>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+document.querySelectorAll('#route button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#route button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    document.getElementById('leg').textContent=b.dataset.l;
+  };
+});
+</script>
+</body>
+</html>

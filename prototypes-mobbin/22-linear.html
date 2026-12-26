@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22 Linear — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:Inter,system-ui,sans-serif;background:#0b0c10;color:#e8eaf0;
+background-image:radial-gradient(ellipse at 50% -20%, rgba(120,140,255,.28), transparent 50%)}
+header{display:flex;justify-content:space-between;padding:1rem 5vw;border-bottom:1px solid rgba(255,255,255,.08)}
+.hero{padding:2.5rem 5vw}
+h1{font-size:clamp(2rem,4.5vw,3.4rem);letter-spacing:-.04em;margin:0 0 .6rem}
+.timeline{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0}
+.timeline button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:#e8eaf0;padding:.7rem .9rem;border-radius:10px;cursor:pointer}
+.timeline button[aria-pressed=true]{background:linear-gradient(180deg,#8ea0ff,#5b6cff);border-color:transparent}
+#stage{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.1rem;background:rgba(255,255,255,.03);max-width:46rem}
+.partners{list-style:none;padding:1rem 5vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners{background:#f4f5f8}
+.partners img{height:32px;width:auto}
+footer{padding:1.2rem 5vw;color:#9aa}
+a{color:#c9d2ff}
+:focus-visible{outline:2px solid #8ea0ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><strong>TPA</strong><a href="mailto:ashton@transpacificalliance.com">Submit RFP</a></header>
+<section class="hero">
+  <h1>Fabrication-stage timeline</h1>
+  <p>We resolve specification conflicts, review ITPs, evaluate PQR/WPS and WPQ, and audit quality long before steel is cut.</p>
+  <div class="timeline" id="tl">
+    <button type="button" aria-pressed="true" data-s="Resolve specification conflicts before steel is cut.">01 Spec</button>
+    <button type="button" aria-pressed="false" data-s="Review ITPs with the manufacturing partner and client requirements.">02 ITP</button>
+    <button type="button" aria-pressed="false" data-s="Evaluate PQR/WPS and welder qualifications (WPQ).">03 Weld docs</button>
+    <button type="button" aria-pressed="false" data-s="Confirm MTR traceability, NDT procedures, and shop surveillance.">04 Trace</button>
+    <button type="button" aria-pressed="false" data-s="Align proposals, contracts, and execution to ASME, AWS, ISO, and client specifications.">05 Align</button>
+  </div>
+  <div id="stage">Resolve specification conflicts before steel is cut.</div>
+</section>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+document.querySelectorAll('#tl button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#tl button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    document.getElementById('stage').textContent=b.dataset.s;
+  };
+});
+</script>
+</body>
+</html>

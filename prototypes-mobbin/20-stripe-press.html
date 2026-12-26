@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 Stripe Press — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:"Libre Baskerville",Georgia,serif;background:#f6f1e7;color:#1d1a16}
+.layout{display:grid;grid-template-columns:88px 1fr;min-height:100vh}
+.spines{display:flex;flex-direction:column}
+.spines button{flex:1;border:0;color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);cursor:pointer;letter-spacing:.12em}
+.s1{background:#2c2a6b}.s2{background:#b5812a}.s3{background:#1f6b4a}.s4{background:#7a2430}
+main{padding:2.4rem 6vw}
+h1{font-size:clamp(2.2rem,5vw,4rem);margin:.2rem 0 1rem}
+.toc{list-style:none;padding:0}
+.toc button{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #d9d0c2;padding:.8rem 0;cursor:pointer;font:inherit}
+.toc button[aria-current=true]{font-weight:700}
+#chapter{max-width:42rem;line-height:1.6}
+.partners{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.partners img{height:34px;width:auto}
+footer{margin-top:2rem;font-size:.85rem}
+:focus-visible{outline:2px solid #2c2a6b;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.spines{flex-direction:row;height:56px}.spines button{writing-mode:horizontal-tb;transform:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="spines" id="spines">
+    <button class="s1" type="button" data-i="0">I Bridge</button>
+    <button class="s2" type="button" data-i="1">II Quality</button>
+    <button class="s3" type="button" data-i="2">III Trade</button>
+    <button class="s4" type="button" data-i="3">IV Hubs</button>
+  </div>
+  <main>
+    <p>Trans-Pacific Alliance · collected notes</p>
+    <h1 id="title">The Commercial Bridge</h1>
+    <ol class="toc" id="toc"></ol>
+    <div id="chapter"></div>
+    <p><a href="mailto:ashton@transpacificalliance.com">Submit RFP / Project Scope</a></p>
+    <ul class="partners">
+      <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+      <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+      <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+      <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+      <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+      <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+      <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+    </ul>
+    <footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+  </main>
+</div>
+<script>
+const chapters=[
+  ["The Commercial Bridge","TPA brings ASME U certified manufacturing capability to major energy, mining, and industrial infrastructure projects across Latin America. Pre-audited Tier 1 Asian fabrication partners provide access to 131,000 square meters of shop floor capacity in Jiangsu and Guangdong."],
+  ["Executive Quality","Founded by a British Senior QA/QC Specialist. Credentials: NACE / AMPP CIP Level 3, API 510, API 570, CSWIP 3.2, CSWIP RI, CSWIP AUT. We review ITPs, PQR/WPS and WPQ before steel is cut."],
+  ["International Trade","Led by a Uruguayan International Trade Consultant with 20+ years associated with the National Chamber of Commerce and Services of Uruguay. Four languages: English, Chinese, Spanish, Portuguese."],
+  ["Named Hubs","Panama City — Central American logistics & commercial gateway. Santiago de Chile — mining & infrastructure. Buenos Aires — Vaca Muerta & mining."]
+];
+const toc=document.getElementById('toc');
+function show(i){
+  document.getElementById('title').textContent=chapters[i][0];
+  document.getElementById('chapter').textContent=chapters[i][1];
+  [...toc.children].forEach((li,n)=>li.querySelector('button').setAttribute('aria-current', n===i?'true':'false'));
+}
+chapters.forEach((c,i)=>{
+  const li=document.createElement('li');
+  const b=document.createElement('button');
+  b.type='button'; b.textContent=(i+1).toString().padStart(2,'0')+'  '+c[0];
+  b.onclick=()=>show(i); li.appendChild(b); toc.appendChild(li);
+});
+document.querySelectorAll('#spines button').forEach(b=>b.onclick=()=>show(+b.dataset.i));
+show(0);
+</script>
+</body>
+</html>

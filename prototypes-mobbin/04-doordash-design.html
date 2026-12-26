@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 DoorDash Design — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:"DM Sans",system-ui,sans-serif;background:#e8eaed;color:#163226}
+header{display:flex;justify-content:space-between;padding:1.1rem 5vw}
+header a{text-decoration:none;color:#163226}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:86vh;align-items:center;padding:2rem 5vw 3rem;gap:2rem}
+h1{font-family:"Libre Baskerville",Georgia,serif;font-size:clamp(2.6rem,6vw,5.4rem);line-height:.95;color:#0f3d2e;margin:0}
+.collage{position:relative;height:min(70vh,560px)}
+.collage img{position:absolute;object-fit:cover;border-radius:8px;box-shadow:0 18px 40px rgba(15,40,30,.18);transition:transform .4s cubic-bezier(.22,1,.36,1), opacity .3s}
+.c1{width:72%;height:62%;left:0;top:8%}
+.c2{width:48%;height:42%;right:0;top:0}
+.c3{width:54%;height:40%;right:6%;bottom:0}
+.hero[data-layer="shop"] .c2,.hero[data-layer="shop"] .c3{opacity:.35}
+.hero[data-layer="plant"] .c1,.hero[data-layer="plant"] .c3{opacity:.35}
+.hero[data-layer="city"] .c1,.hero[data-layer="city"] .c2{opacity:.35}
+.toggles{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.4rem}
+.toggles button{border:1px solid #0f3d2e;background:transparent;padding:.45rem .8rem;cursor:pointer;color:#0f3d2e}
+.toggles button[aria-pressed=true]{background:#0f3d2e;color:#e8eaed}
+section{padding:3.5rem 5vw;background:#f4f5f6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+article{background:#fff;padding:1.2rem;border-radius:10px}
+.partners{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem}
+.partners img{height:38px;width:auto}
+footer{padding:1.5rem 5vw;font-size:.85rem}
+:focus-visible{outline:2px solid #0f3d2e;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .collage{height:340px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <strong>Trans-Pacific Alliance</strong>
+  <a href="mailto:ashton@transpacificalliance.com">Submit RFP</a>
+</header>
+<section class="hero" data-layer="all" id="hero">
+  <div>
+    <p>International Industrial Representation &amp; Market Access</p>
+    <h1>The commercial bridge for Latin American fabrication packages.</h1>
+    <p>ASME U certified manufacturing capability for major energy, mining, and industrial infrastructure projects across Latin America.</p>
+    <div class="toggles" role="group" aria-label="Collage layers">
+      <button type="button" data-layer="all" aria-pressed="true">All frames</button>
+      <button type="button" data-layer="shop" aria-pressed="false">Shop floor</button>
+      <button type="button" data-layer="plant" aria-pressed="false">Process plant</button>
+      <button type="button" data-layer="city" aria-pressed="false">Market hubs</button>
+    </div>
+  </div>
+  <div class="collage">
+    <img class="c1" src="../assets/hubs-bg.jpg" alt="Structural steel being lifted in a fabrication shop">
+    <img class="c2" src="../assets/quality-bg.jpg" alt="Industrial process vessels and piping">
+    <img class="c3" src="../assets/bridge-poster.jpg" alt="Dusk skyline representing Latin American commercial hubs">
+  </div>
+</section>
+<section>
+  <div class="grid">
+    <article><h2>20+ years</h2><p>International Oil &amp; Gas / Mining experience, and 20+ years of chambers of commerce experience.</p></article>
+    <article><h2>131,000 m²</h2><p>Direct commercial access to shop floor capacity in Jiangsu Province and Guangdong Province, China.</p></article>
+    <article><h2>100% alignment</h2><p>ASME · AWS · ISO · NACE. Credentials include NACE/AMPP CIP Level 3, API 510, API 570, CSWIP 3.2, CSWIP RI, CSWIP AUT.</p></article>
+  </div>
+  <h2>In association with</h2>
+  <ul class="partners">
+    <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+    <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+    <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+    <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+    <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+    <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+    <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+  </ul>
+</section>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="mailto:ashton@transpacificalliance.com">ashton@transpacificalliance.com</a> · <a href="index.html">Gallery</a></footer>
+<script>
+const hero=document.getElementById('hero');
+document.querySelectorAll('.toggles button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.toggles button').forEach(b=>b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    hero.dataset.layer=btn.dataset.layer;
+  });
+});
+</script>
+</body>
+</html>

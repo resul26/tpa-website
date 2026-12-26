@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Akai — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:"Space Grotesk",system-ui,sans-serif;background:#12181f;color:#d7eef0}
+header{display:flex;justify-content:space-between;padding:1rem 4vw;border-bottom:1px solid #24313a;font-family:"IBM Plex Mono",monospace;font-size:.8rem}
+header a{color:#5ee0d0;text-decoration:none}
+.hero{padding:2.4rem 4vw}
+h1{font-size:clamp(2rem,4.5vw,3.4rem);margin:0 0 .6rem}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-top:1.4rem}
+.node{border:1px solid #2b3d48;background:#182229;padding:1rem;min-height:140px;cursor:pointer;text-align:left;color:inherit}
+.node[aria-pressed=true]{border-color:#5ee0d0;box-shadow:0 0 0 1px #5ee0d0, 0 0 24px rgba(94,224,208,.18)}
+.node small{font-family:"IBM Plex Mono",monospace;color:#5ee0d0}
+#detail{margin-top:1rem;border-left:2px solid #5ee0d0;padding-left:1rem;min-height:4rem}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;padding:0 4vw 2rem}
+.metrics div{border:1px solid #2b3d48;padding:1rem}
+.partners{list-style:none;padding:0 4vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners{background:#eef3f4}
+.partners img{height:34px;width:auto}
+footer{padding:1.2rem 4vw;color:#8aa}
+:focus-visible{outline:2px solid #5ee0d0;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:900px){.flow,.metrics{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><span>TPA CONTROL ROOM</span><a href="mailto:ashton@transpacificalliance.com">SUBMIT RFP</a></header>
+<section class="hero">
+  <h1>End-to-end delivery, as an operational chain.</h1>
+  <p>Independent procurement partner connecting Latin American industry with qualified Asian manufacturers.</p>
+  <div class="flow" id="flow">
+    <button class="node" type="button" aria-pressed="true" data-d="Regional market intelligence across Latin American industrial markets, procurement environments and commercial practices."><small>NODE 01</small><div>Market</div></button>
+    <button class="node" type="button" aria-pressed="false" data-d="International manufacturing access to selected Asian manufacturers with competitive capabilities and international project experience."><small>NODE 02</small><div>Access</div></button>
+    <button class="node" type="button" aria-pressed="false" data-d="Multilingual commercial representation across English, Spanish and Portuguese markets, with Chinese among TPA’s four global languages."><small>NODE 03</small><div>Language</div></button>
+    <button class="node" type="button" aria-pressed="false" data-d="Quality assurance and technical governance: ITPs, MTRs, PQR/WPS, WPQ, NDT, shop surveillance."><small>NODE 04</small><div>Govern</div></button>
+    <button class="node" type="button" aria-pressed="false" data-d="Results-driven commercial representation focused on qualified opportunities and long-term client relationships."><small>NODE 05</small><div>Represent</div></button>
+  </div>
+  <p id="detail">Regional market intelligence across Latin American industrial markets, procurement environments and commercial practices.</p>
+</section>
+<div class="metrics">
+  <div>20+ years Oil &amp; Gas / Mining</div>
+  <div>131,000 m² shop floor</div>
+  <div>Jiangsu · Guangdong</div>
+  <div>ASME · AWS · ISO · NACE</div>
+</div>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html" style="color:#5ee0d0">Gallery</a></footer>
+<script>
+document.querySelectorAll('#flow .node').forEach(n=>{
+  n.onclick=()=>{
+    document.querySelectorAll('#flow .node').forEach(x=>x.setAttribute('aria-pressed','false'));
+    n.setAttribute('aria-pressed','true');
+    document.getElementById('detail').textContent=n.dataset.d;
+  };
+});
+</script>
+</body>
+</html>

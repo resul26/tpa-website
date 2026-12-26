@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26 Teenage Engineering — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:"Space Grotesk",system-ui,sans-serif;background:#cfc8bc;color:#1a1814}
+.chassis{margin:1.2rem;background:#d9d3c7;border:2px solid #1a1814;padding:1.2rem;box-shadow:8px 8px 0 #1a1814}
+header{display:flex;justify-content:space-between;font-family:"Space Mono",monospace;font-size:.78rem;letter-spacing:.08em}
+h1{font-family:"Space Mono",monospace;font-size:clamp(1.6rem,4vw,2.8rem);margin:1rem 0}
+.dials{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
+.dials button{aspect-ratio:1;border:2px solid #1a1814;background:#ece7dc;cursor:pointer;font-family:"Space Mono",monospace}
+.dials button[aria-pressed=true]{background:#ff5a1f;color:#fff}
+#readout{margin-top:1rem;border:2px solid #1a1814;padding:.8rem;font-family:"Space Mono",monospace;background:#1a1814;color:#ffb089;min-height:4.5rem}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1rem;font-family:"Space Mono",monospace;font-size:.75rem}
+.meta div{border:1px solid #1a1814;padding:.5rem}
+.partners{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+.partners img{height:30px;width:auto;filter:grayscale(1)}
+footer{padding:1rem 1.2rem;font-family:"Space Mono",monospace;font-size:.75rem}
+:focus-visible{outline:2px solid #ff5a1f;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:800px){.dials,.meta{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="chassis">
+  <header><span>TPA / DATASHEET</span><a href="mailto:ashton@transpacificalliance.com">RFP</a></header>
+  <h1>SECTOR SWITCH BANK</h1>
+  <div class="dials" id="dials">
+    <button type="button" aria-pressed="true" data-r="01 MINING — structural steelwork, industrial structures and mining infrastructure.">01</button>
+    <button type="button" aria-pressed="false" data-r="02 OIL & GAS — pressure vessels, process-related fabrication and industrial structures, subject to partner capabilities.">02</button>
+    <button type="button" aria-pressed="false" data-r="03 INFRASTRUCTURE — bridges, structural steel and construction components.">03</button>
+    <button type="button" aria-pressed="false" data-r="04 INDUSTRIAL FACILITIES — steel fabrication, industrial buildings and modular structures.">04</button>
+    <button type="button" aria-pressed="false" data-r="05 ENERGY — selected industrial fabrication and infrastructure packages.">05</button>
+  </div>
+  <div id="readout">01 MINING — structural steelwork, industrial structures and mining infrastructure.</div>
+  <div class="meta">
+    <div>20+ YR O&amp;G / MINING</div>
+    <div>131,000 M²</div>
+    <div>JIANGSU / GUANGDONG</div>
+    <div>ASME AWS ISO NACE</div>
+  </div>
+  <ul class="partners">
+    <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+    <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+    <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+    <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+    <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+    <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+    <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+  </ul>
+</div>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+document.querySelectorAll('#dials button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#dials button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    document.getElementById('readout').textContent=b.dataset.r;
+  };
+});
+</script>
+</body>
+</html>

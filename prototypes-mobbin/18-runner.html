@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 Runner — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:Archivo,system-ui,sans-serif;background:#fff;color:#0b1220}
+.hero{min-height:78vh;background:#1d4dff;color:#fff;clip-path:polygon(0 0,100% 0,100% 86%,0 100%);padding:3rem 5vw 6rem}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(2.6rem,8vw,6.4rem);line-height:.88;margin:0;text-transform:uppercase}
+.switch{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1.4rem}
+.switch button{border:2px solid #fff;background:transparent;color:#fff;padding:.5rem .8rem;cursor:pointer;font-weight:600}
+.switch button[aria-pressed=true]{background:#ff5a3c;border-color:#ff5a3c}
+#cap{max-width:40rem;font-size:1.15rem}
+.band{padding:2rem 5vw;background:#ff5a3c;color:#fff;transform:skewY(-2deg);margin-top:-1rem}
+.band>*{transform:skewY(2deg)}
+.partners{list-style:none;padding:2rem 5vw;display:flex;flex-wrap:wrap;gap:1rem}
+.partners img{height:34px;width:auto}
+footer{padding:1.2rem 5vw}
+:focus-visible{outline:2px solid #1d4dff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <p>TRANS-PACIFIC ALLIANCE</p>
+  <h1>Move the package.</h1>
+  <div class="switch" id="sw">
+    <button type="button" aria-pressed="true" data-c="Mining & Minerals — structural steelwork, industrial structures and mining infrastructure.">Mining</button>
+    <button type="button" aria-pressed="false" data-c="Oil & Gas — pressure vessels, process-related fabrication and industrial structures, subject to partner capabilities.">Oil &amp; Gas</button>
+    <button type="button" aria-pressed="false" data-c="Infrastructure — bridges, structural steel and construction components.">Infra</button>
+    <button type="button" aria-pressed="false" data-c="Industrial Facilities — steel fabrication, industrial buildings and modular structures.">Facilities</button>
+    <button type="button" aria-pressed="false" data-c="Energy — selected industrial fabrication and infrastructure packages.">Energy</button>
+  </div>
+  <p id="cap">Mining &amp; Minerals — structural steelwork, industrial structures and mining infrastructure.</p>
+  <p><a href="mailto:ashton@transpacificalliance.com" style="color:#fff">Submit RFP / Project Scope</a></p>
+</section>
+<div class="band">
+  <strong>20+ years</strong> Oil &amp; Gas / Mining · <strong>131,000 m²</strong> Jiangsu &amp; Guangdong · <strong>4</strong> languages · ASME AWS ISO NACE
+</div>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+document.querySelectorAll('#sw button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#sw button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    document.getElementById('cap').textContent=b.dataset.c;
+  };
+});
+</script>
+</body>
+</html>

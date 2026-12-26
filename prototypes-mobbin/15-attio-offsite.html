@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 Attio Offsite — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:Outfit,system-ui,sans-serif;background:#e7dfd2;color:#2a2118}
+header{display:flex;justify-content:space-between;padding:1.2rem 6vw}
+.hero{padding:2rem 6vw 1rem}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.6rem,7vw,5.6rem);line-height:.95;margin:0;max-width:12ch}
+.chapters{display:grid;gap:.8rem;padding:1.5rem 6vw 3rem}
+.chap{background:#f4eee4;border:1px solid #cfc3b0;padding:1rem 1.1rem;cursor:pointer;text-align:left;width:100%;color:inherit}
+.chap[aria-expanded=true]{background:#2a2118;color:#f4eee4}
+.chap p{display:none;margin:.6rem 0 0}
+.chap[aria-expanded=true] p{display:block}
+.partners{list-style:none;padding:0 6vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners img{height:34px;width:auto}
+footer{padding:1.2rem 6vw;font-size:.85rem}
+:focus-visible{outline:2px solid #2a2118;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><strong>TPA DOSSIER</strong><a href="mailto:ashton@transpacificalliance.com">Submit RFP</a></header>
+<section class="hero">
+  <p>Why Trans-Pacific Alliance</p>
+  <h1>Why Trans-Pacific Alliance</h1>
+  <p>An independent international business-development and procurement partner connecting Latin American industry with qualified Asian manufacturers.</p>
+</section>
+<div class="chapters" id="ch">
+  <button class="chap" type="button" aria-expanded="true"><strong>01 Regional Market Intelligence</strong><p>Established regional relationships and an understanding of Latin American industrial markets, procurement environments and commercial practices.</p></button>
+  <button class="chap" type="button" aria-expanded="false"><strong>02 International Manufacturing Access</strong><p>Connecting Latin American project developers, EPCM contractors and industrial operators with selected Asian manufacturers.</p></button>
+  <button class="chap" type="button" aria-expanded="false"><strong>03 Multilingual Commercial Representation</strong><p>Operating across English-, Spanish- and Portuguese-speaking markets, with four global languages including Chinese.</p></button>
+  <button class="chap" type="button" aria-expanded="false"><strong>04 Quality Assurance &amp; Technical Governance</strong><p>Manufacturing quality, technical documentation, inspection coordination, material traceability and international standards.</p></button>
+  <button class="chap" type="button" aria-expanded="false"><strong>05 Results-Driven Commercial Representation</strong><p>Identifying qualified opportunities, developing long-term client relationships and converting market access into commercial results.</p></button>
+</div>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+document.querySelectorAll('#ch .chap').forEach(btn=>{
+  btn.onclick=()=>{
+    const open=btn.getAttribute('aria-expanded')==='true';
+    document.querySelectorAll('#ch .chap').forEach(b=>b.setAttribute('aria-expanded','false'));
+    btn.setAttribute('aria-expanded', String(!open));
+  };
+});
+</script>
+</body>
+</html>

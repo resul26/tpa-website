@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 Exa — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:"DM Sans",system-ui,sans-serif;background:#0b3aa8;color:#fff}
+header{display:flex;justify-content:space-between;padding:1.1rem 5vw}
+header a{color:#fff}
+.hero{min-height:78vh;display:grid;place-items:center;padding:2rem 5vw 4rem;text-align:center}
+h1{font-size:clamp(2.2rem,5vw,4rem);margin:0 0 1.4rem;letter-spacing:-.03em}
+.card{width:min(640px,100%);background:#fff;color:#10204a;border-radius:18px;padding:1.1rem;text-align:left;box-shadow:0 24px 50px rgba(0,0,0,.25)}
+.card input{width:100%;padding:.85rem 1rem;border:1px solid #c9d4ee;border-radius:10px}
+.filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+.filters button{border:1px solid #0b3aa8;background:#fff;color:#0b3aa8;border-radius:999px;padding:.35rem .7rem;cursor:pointer}
+.filters button[aria-pressed=true]{background:#0b3aa8;color:#fff}
+#result{min-height:4.5rem;line-height:1.45}
+.rest{background:#f4f7ff;color:#10204a;padding:3rem 5vw}
+.partners{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem}
+.partners img{height:36px;width:auto}
+footer{padding:1.3rem 5vw;background:#082a7a;font-size:.85rem}
+footer a{color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><strong>Trans-Pacific Alliance</strong><a href="mailto:ashton@transpacificalliance.com">RFP</a></header>
+<section class="hero">
+  <div>
+    <h1>Find your fabrication scope.</h1>
+    <form class="card" id="finder">
+      <label for="q">Describe the package</label>
+      <input id="q" name="q" placeholder="pressure vessel, bridge steel, mining structure…" autocomplete="off">
+      <div class="filters" role="group" aria-label="Sector filters">
+        <button type="button" data-k="mining" aria-pressed="false">Mining</button>
+        <button type="button" data-k="oil" aria-pressed="false">Oil &amp; Gas</button>
+        <button type="button" data-k="infra" aria-pressed="false">Infrastructure</button>
+        <button type="button" data-k="ind" aria-pressed="false">Industrial</button>
+        <button type="button" data-k="energy" aria-pressed="false">Energy</button>
+      </div>
+      <p id="result">Choose a sector or type a fabrication need. Routing uses only published TPA capabilities.</p>
+      <p><a href="mailto:ashton@transpacificalliance.com">Submit RFP / Project Scope</a></p>
+    </form>
+  </div>
+</section>
+<section class="rest">
+  <p>20+ years international Oil &amp; Gas / Mining · 131,000 m² shop floor capacity in Jiangsu and Guangdong · ASME · AWS · ISO · NACE.</p>
+  <ul class="partners">
+    <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+    <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+    <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+    <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+    <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+    <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+    <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+  </ul>
+</section>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+const map={
+  mining:"Mining & Minerals — Structural steelwork, industrial structures and mining infrastructure.",
+  oil:"Oil & Gas — Pressure vessels, process-related fabrication and industrial structures, subject to the capabilities and certifications of the selected manufacturing partner.",
+  infra:"Infrastructure — Bridges, structural steel and construction components.",
+  ind:"Industrial Facilities — Steel fabrication, industrial buildings and modular structures.",
+  energy:"Energy — Selected industrial fabrication and infrastructure packages."
+};
+const result=document.getElementById('result');
+document.querySelectorAll('.filters button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    result.textContent=map[btn.dataset.k];
+  });
+});
+document.getElementById('q').addEventListener('input',e=>{
+  const v=e.target.value.toLowerCase();
+  if(!v){result.textContent='Choose a sector or type a fabrication need. Routing uses only published TPA capabilities.';return;}
+  if(/mine|steel|mineral/.test(v)) result.textContent=map.mining;
+  else if(/vessel|pipe|oil|gas|pressure/.test(v)) result.textContent=map.oil;
+  else if(/bridge|infra/.test(v)) result.textContent=map.infra;
+  else if(/modular|building|facilit/.test(v)) result.textContent=map.ind;
+  else if(/energy/.test(v)) result.textContent=map.energy;
+  else result.textContent='No published sector matched that phrase. Submit the scope to ashton@transpacificalliance.com for review against partner capabilities.';
+});
+</script>
+</body>
+</html>

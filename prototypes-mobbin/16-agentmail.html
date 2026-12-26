@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 Agentmail — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:#f8fafc;color:#0f172a}
+header{display:flex;justify-content:space-between;padding:1rem 5vw;border-bottom:1px solid #e2e8f0;background:#fff}
+.layout{display:grid;grid-template-columns:240px 1fr;min-height:80vh}
+.layout>*{min-width:0}
+aside{border-right:1px solid #e2e8f0;padding:1.2rem;background:#fff}
+aside a{display:block;color:#0f172a;text-decoration:none;padding:.35rem 0}
+main{padding:1.4rem 1.6rem}
+h1{margin-top:0}
+label{display:block;margin:.7rem 0 .25rem;font-weight:600}
+input,select,textarea{width:100%;padding:.55rem;border:1px solid #cbd5e1;border-radius:8px}
+pre{background:#0f172a;color:#e2e8f0;padding:1rem;overflow:auto;max-width:100%;white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",monospace;font-size:.82rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+button,.btn{border:0;background:#1d4ed8;color:#fff;padding:.6rem .9rem;border-radius:8px;cursor:pointer;text-decoration:none}
+.partners{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem}
+.partners img{height:32px;width:auto}
+footer{padding:1.2rem 5vw;font-size:.85rem}
+:focus-visible{outline:2px solid #1d4ed8;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong>TPA / rfp-spec</strong><a href="mailto:ashton@transpacificalliance.com">ashton@</a></header>
+<div class="layout">
+  <aside>
+    <a href="#build">POST /rfp</a>
+    <a href="#standards">Standards</a>
+    <a href="#hubs">Hubs</a>
+  </aside>
+  <main>
+    <h1 id="build">RFP spec payload builder</h1>
+    <p>Compose a scope summary from published TPA fields. Nothing is stored; the launcher opens the real inbox.</p>
+    <label for="sector">Sector</label>
+    <select id="sector">
+      <option>Mining &amp; Minerals</option>
+      <option>Oil &amp; Gas</option>
+      <option>Infrastructure</option>
+      <option>Industrial Facilities</option>
+      <option>Energy</option>
+    </select>
+    <label for="hub">Preferred hub</label>
+    <select id="hub">
+      <option>Panama City</option>
+      <option>Santiago de Chile</option>
+      <option>Buenos Aires</option>
+    </select>
+    <label for="scope">Package notes</label>
+    <textarea id="scope" rows="4" placeholder="Structural steel, process piping, pressure equipment…"></textarea>
+    <div class="row">
+      <button type="button" id="copy">Copy spec summary</button>
+      <a class="btn" id="mail" href="mailto:ashton@transpacificalliance.com">Launch mailto</a>
+    </div>
+    <pre id="payload"></pre>
+    <h2 id="standards">Standards</h2>
+    <p>ASME · AWS · ISO · NACE. Credentials: NACE / AMPP CIP Level 3, API 510, API 570, CSWIP 3.2, CSWIP RI, CSWIP AUT.</p>
+    <h2 id="hubs">Hubs</h2>
+    <p>Panama City, Santiago de Chile, Buenos Aires. Fabrication capacity in Jiangsu and Guangdong, 131,000 m².</p>
+    <ul class="partners">
+      <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+      <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+      <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+      <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+      <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+      <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+      <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+    </ul>
+  </main>
+</div>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+function spec(){
+  return {
+    to:'ashton@transpacificalliance.com',
+    sector:document.getElementById('sector').value,
+    hub:document.getElementById('hub').value,
+    notes:document.getElementById('scope').value,
+    standards:['ASME','AWS','ISO','NACE']
+  };
+}
+function render(){
+  const s=spec();
+  document.getElementById('payload').textContent=JSON.stringify(s,null,2);
+  const body=encodeURIComponent('Sector: '+s.sector+'\nHub: '+s.hub+'\nNotes: '+s.notes+'\nStandards: ASME, AWS, ISO, NACE');
+  document.getElementById('mail').href='mailto:ashton@transpacificalliance.com?subject='+encodeURIComponent('RFP / Project Scope')+'&body='+body;
+}
+['sector','hub','scope'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+document.getElementById('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('payload').textContent);}
+  catch(e){document.getElementById('copy').textContent='Copy unavailable';}
+};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 Mercury — Trans-Pacific Alliance</title>
+<meta name="description" content="Independent business-development and procurement partner connecting Latin American industry with qualified Asian manufacturers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:"Source Sans 3",system-ui,sans-serif;background:#0e1620;color:#f4efe6}
+.hero{min-height:100vh;position:relative;display:grid;place-items:center;text-align:center;padding:7rem 6vw 4rem;background:#0e1620 url("../assets/hero-poster.jpg") center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,22,.45),rgba(8,14,22,.78))}
+.hero>*{position:relative;z-index:1}
+nav.float{position:fixed;top:1.1rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:1.2rem;align-items:center;background:rgba(10,16,24,.72);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.55rem 1.1rem;font-size:.82rem}
+nav.float a{text-decoration:none;color:#f4efe6}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;opacity:.8}
+h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(2.4rem,6vw,4.8rem);line-height:1.08;max-width:16ch;margin:.8rem auto 1rem}
+.lede{max-width:38rem;margin:0 auto 1.8rem;opacity:.9;line-height:1.55}
+.cta{display:inline-block;background:#f4efe6;color:#0e1620;text-decoration:none;padding:.9rem 1.4rem;border-radius:999px;font-weight:600}
+main.rest{background:#f7f3eb;color:#1c2430;padding:4.5rem 8vw}
+h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:2.2rem}
+.hubs{display:grid;gap:.7rem;max-width:40rem}
+.hubs button{width:100%;text-align:left;border:1px solid #d7d0c4;background:#fff;padding:1rem 1.1rem;cursor:pointer;border-radius:12px}
+.hubs button[aria-expanded=true]{border-color:#1c2430}
+.hubs p{margin:.5rem 0 0;display:none}
+.hubs button[aria-expanded=true]+p,.hubs .open p{display:block}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2.5rem 0}
+.metrics strong{display:block;font-family:Fraunces,Georgia,serif;font-size:2rem}
+.partners{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}
+.partners img{height:40px;width:auto;object-fit:contain}
+footer{padding:2rem 8vw;background:#0e1620;color:#c9c2b6;font-size:.85rem}
+footer a{color:#f4efe6}
+:focus-visible{outline:2px solid #c4a46a;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:800px){
+  nav.float{left:1rem;right:1rem;transform:none;justify-content:space-between;border-radius:16px;flex-wrap:wrap}
+  .metrics{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<nav class="float" aria-label="Primary">
+  <strong>TPA</strong>
+  <a href="#hubs">Hubs</a>
+  <a href="#assoc">Association</a>
+  <a href="mailto:ashton@transpacificalliance.com">Contact</a>
+</nav>
+<header class="hero">
+  <div>
+    <p class="kicker">International Industrial Representation &amp; Market Access</p>
+    <h1>A quieter commercial bridge across the Pacific.</h1>
+    <p class="lede">Trans-Pacific Alliance connects Latin American mining, energy, infrastructure and industrial sectors with qualified Asian manufacturers.</p>
+    <a class="cta" href="mailto:ashton@transpacificalliance.com">Submit RFP / Project Scope</a>
+  </div>
+</header>
+<main class="rest">
+  <div class="metrics">
+    <div><strong>20+</strong>Years Oil &amp; Gas / Mining</div>
+    <div><strong>20+</strong>Years chambers of commerce</div>
+    <div><strong>4</strong>Global languages</div>
+    <div><strong>131,000 m²</strong>Shop floor capacity</div>
+  </div>
+  <h2 id="hubs">Named hubs</h2>
+  <div class="hubs" id="hublist">
+    <div><button type="button" aria-expanded="true">Panama City</button><p>Central American logistics &amp; commercial gateway</p></div>
+    <div><button type="button" aria-expanded="false">Santiago de Chile</button><p>Mining &amp; infrastructure project hub</p></div>
+    <div><button type="button" aria-expanded="false">Buenos Aires</button><p>Shale oil &amp; gas (Vaca Muerta) &amp; mining hub</p></div>
+    <div><button type="button" aria-expanded="false">Jiangsu &amp; Guangdong</button><p>Pre-audited Tier 1 Asian fabrication partners. Direct commercial access to 131,000 square meters of shop floor capacity.</p></div>
+  </div>
+  <h2 id="assoc" style="margin-top:3rem">In association with</h2>
+  <ul class="partners">
+    <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+    <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+    <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+    <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+    <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+    <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+    <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+  </ul>
+</main>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="mailto:ashton@transpacificalliance.com">ashton@transpacificalliance.com</a> · <a href="index.html">Gallery</a></footer>
+<script>
+document.querySelectorAll('#hublist button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#hublist button').forEach(b=>{
+      const on=b===btn;
+      b.setAttribute('aria-expanded', String(on));
+      b.parentElement.classList.toggle('open', on);
+    });
+  });
+});
+document.querySelector('#hublist div').classList.add('open');
+</script>
+</body>
+</html>

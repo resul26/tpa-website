@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 HOW+HOW — Trans-Pacific Alliance</title>
+<meta name="description" content="Independent business-development and procurement partner connecting Latin American mining, energy, infrastructure and industrial sectors with qualified Asian manufacturers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+img{max-width:100%;display:block}
+:root{--cream:#f3efe4;--ink:#1a1914;--acid:#d6ff3a;--mute:#6b675c}
+body{background:var(--cream);color:var(--ink);font-family:Outfit,system-ui,sans-serif;font-weight:300}
+.bar{height:10px;background:var(--acid)}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 6vw;gap:1rem;position:relative}
+.mark{font-weight:800;letter-spacing:.18em;font-size:.78rem}
+nav{display:flex;gap:1.4rem;font-size:.85rem}
+nav a{text-decoration:none}
+.hero{padding:8vh 6vw 10vh;min-height:78vh;display:flex;flex-direction:column;justify-content:flex-end}
+.word{font-weight:800;font-size:clamp(3.2rem,14vw,11rem);line-height:.82;letter-spacing:-.06em;margin:0}
+.stmt{font-family:Newsreader,Georgia,serif;font-size:clamp(1.3rem,3vw,2.1rem);max-width:28ch;margin:2.4rem 0 0;font-style:italic}
+.acid{display:inline-block;background:var(--acid);padding:.15em .4em;font-style:normal;font-family:Outfit,sans-serif;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.4rem}
+.btn{border:1px solid var(--ink);background:transparent;padding:.85rem 1.2rem;text-decoration:none;font-weight:600;color:inherit}
+.btn.fill{background:var(--ink);color:var(--cream)}
+section{padding:5rem 6vw;border-top:1px solid #ddd6c6}
+h2{font-weight:800;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.04em;margin:0 0 1.5rem}
+.switch{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.switch button{border:1px solid var(--ink);background:transparent;padding:.5rem .8rem;cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--acid)}
+.panel{max-width:46rem;font-size:1.15rem;line-height:1.55}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.metrics strong{display:block;font-size:2.4rem;font-weight:800}
+.partners{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.2rem}
+.partners img{height:42px;width:auto;object-fit:contain;filter:grayscale(1)}
+.partners span{display:block;font-size:.75rem;margin-top:.4rem;color:var(--mute)}
+footer{padding:2rem 6vw;font-size:.8rem;color:var(--mute)}
+.menu{display:none;border:1px solid var(--ink);background:transparent;padding:.4rem .7rem;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:800px){
+  nav{display:none} .menu{display:inline-flex}
+  .metrics{grid-template-columns:1fr 1fr}
+  header nav.open{display:flex;flex-direction:column;position:absolute;right:6vw;top:4.2rem;background:var(--cream);padding:1rem;border:1px solid var(--ink);z-index:5}
+}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header>
+  <div class="mark">TRANS-PACIFIC ALLIANCE</div>
+  <button class="menu" type="button" aria-expanded="false" id="mbtn">Menu</button>
+  <nav id="nav"><a href="#sectors">Sectors</a><a href="#quality">Quality</a><a href="mailto:ashton@transpacificalliance.com">RFP</a></nav>
+</header>
+<main>
+  <section class="hero" style="border:0;padding-top:8vh">
+    <h1 class="word">TPA</h1>
+    <p class="stmt">Bridging Latin American industry with Asia’s manufacturing capabilities. <span class="acid">Submit the scope.</span></p>
+    <div class="row">
+      <a class="btn fill" href="mailto:ashton@transpacificalliance.com">Submit RFP / Project Scope</a>
+      <a class="btn" href="#sectors">See sectors</a>
+    </div>
+  </section>
+  <section>
+    <div class="metrics">
+      <div><strong>20+</strong>Years Oil &amp; Gas / Mining</div>
+      <div><strong>20+</strong>Years chambers of commerce</div>
+      <div><strong>4</strong>English · Chinese · Spanish · Portuguese</div>
+      <div><strong>100%</strong>ASME · AWS · ISO · NACE</div>
+    </div>
+  </section>
+  <section id="sectors">
+    <h2>Sectors we serve</h2>
+    <div class="switch" id="sw"></div>
+    <p class="panel" id="spanel"></p>
+  </section>
+  <section id="quality">
+    <h2>Quality before steel is cut</h2>
+    <p class="panel">Founded by a British Senior QA/QC Specialist with over 20 years on major international oil, gas, and mining capital projects. We resolve specification conflicts, review ITPs, evaluate PQR/WPS and WPQ, and audit quality long before steel is cut.</p>
+  </section>
+  <section>
+    <h2>In association with</h2>
+    <ul class="partners">
+      <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero" width="120" height="48"><span>Instituto Chileno del Acero</span></li>
+      <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad" width="120" height="48"><span>Instituto Argentino de Seguridad</span></li>
+      <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción" width="120" height="48"><span>Cámara Argentina de la Construcción</span></li>
+      <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile" width="120" height="48"><span>Consejo Minero de Chile</span></li>
+      <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras" width="120" height="48"><span>Cámara Argentina de Empresas Mineras</span></li>
+      <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile" width="120" height="48"><span>Cámara Nacional de Comercio, Servicios y Turismo de Chile</span></li>
+      <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios" width="120" height="48"><span>Cámara Argentina de Comercio y Servicios</span></li>
+    </ul>
+  </section>
+</main>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="mailto:ashton@transpacificalliance.com">ashton@transpacificalliance.com</a> · <a href="index.html">Gallery</a></footer>
+<script>
+const sectors=[
+["Mining & Minerals","Structural steelwork, industrial structures and mining infrastructure."],
+["Oil & Gas","Pressure vessels, process-related fabrication and industrial structures, subject to the capabilities and certifications of the selected manufacturing partner."],
+["Infrastructure","Bridges, structural steel and construction components."],
+["Industrial Facilities","Steel fabrication, industrial buildings and modular structures."],
+["Energy","Selected industrial fabrication and infrastructure packages."]
+];
+const sw=document.getElementById('sw'), panel=document.getElementById('spanel');
+sectors.forEach((s,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.textContent=s[0];
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.onclick=()=>{[...sw.children].forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); panel.textContent=s[1];};
+  sw.appendChild(b);
+});
+panel.textContent=sectors[0][1];
+const mbtn=document.getElementById('mbtn'), nav=document.getElementById('nav');
+mbtn.onclick=()=>{const o=nav.classList.toggle('open'); mbtn.setAttribute('aria-expanded',String(o));};
+</script>
+</body>
+</html>

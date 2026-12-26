@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19 Wabi — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:"Nunito Sans",system-ui,sans-serif;background:#f3eadc;color:#3a3228}
+header{display:flex;justify-content:space-between;padding:1.3rem 7vw}
+.hero{padding:2rem 7vw 1rem}
+h1{font-family:Literata,Georgia,serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:400;max-width:16ch;margin:0 0 1rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:1rem 7vw 3rem}
+.card{background:#fffaf2;border-radius:28px;padding:1.2rem;border:1px solid #e2d3bf;cursor:pointer;text-align:left;color:inherit;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.card[aria-pressed=true]{background:#c46a45;color:#fffaf2;transform:translateY(-4px)}
+.card h2{font-family:Literata,Georgia,serif;font-size:1.3rem;margin:.2rem 0}
+.olive{color:#5d6a3a}
+.partners{list-style:none;padding:0 7vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners img{height:34px;width:auto}
+footer{padding:1.2rem 7vw;font-size:.85rem}
+:focus-visible{outline:2px solid #c46a45;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:800px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong>Trans-Pacific Alliance</strong><a href="mailto:ashton@transpacificalliance.com">Talk to Us</a></header>
+<section class="hero">
+  <p class="olive">International trade, held with care</p>
+  <h1>A human commercial bridge between two industrial coasts.</h1>
+  <p>Led by a Uruguayan International Trade Consultant with over 20 years associated with the National Chamber of Commerce and Services of Uruguay, and a British Senior QA/QC Specialist with over 20 years on major oil, gas, and mining projects.</p>
+</section>
+<div class="cards" id="cards">
+  <button class="card" type="button" aria-pressed="true"><h2>Institutional relations</h2><p>Chambers of commerce, international trade initiatives, business delegations and institutional networks, including exposure involving the United Nations, IDB, European Union and MERCOSUR.</p></button>
+  <button class="card" type="button" aria-pressed="false"><h2>Technical authority</h2><p>Senior credentials in welding, coating, piping, and pressure vessel inspection at the commercial level.</p></button>
+  <button class="card" type="button" aria-pressed="false"><h2>Supply chain transparency</h2><p>MTRs, PQR/WPS, WPQ, NDT procedures, and shop surveillance.</p></button>
+</div>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+document.querySelectorAll('#cards .card').forEach(c=>{
+  c.onclick=()=>{
+    document.querySelectorAll('#cards .card').forEach(x=>x.setAttribute('aria-pressed','false'));
+    c.setAttribute('aria-pressed','true');
+  };
+});
+</script>
+</body>
+</html>

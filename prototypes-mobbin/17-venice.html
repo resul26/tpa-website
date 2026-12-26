@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 Venice — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:Karla,system-ui,sans-serif;background:#efe6d6;color:#3b3228}
+header{display:flex;justify-content:space-between;padding:1.6rem 10vw}
+.hero{padding:4rem 10vw 2rem}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(2.8rem,7vw,5.8rem);line-height:.95;margin:0;max-width:12ch}
+.gallery{padding:1rem 10vw 3rem}
+.frame{background:#e4d8c4;padding:1.2rem}
+.frame img{width:100%;height:min(58vh,520px);object-fit:cover}
+.pager{display:flex;gap:.6rem;margin-top:1rem}
+.pager button{border:1px solid #3b3228;background:transparent;padding:.45rem .8rem;cursor:pointer}
+.caption{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;margin:.8rem 0 0}
+.partners{list-style:none;padding:0 10vw 2rem;display:flex;flex-wrap:wrap;gap:1.2rem}
+.partners img{height:34px;width:auto}
+footer{padding:1.4rem 10vw;font-size:.85rem}
+:focus-visible{outline:2px solid #3b3228;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:800px){header,.hero,.gallery,.partners,footer{padding-left:6vw;padding-right:6vw}}
+</style>
+</head>
+<body>
+<header><span>Trans-Pacific Alliance</span><a href="mailto:ashton@transpacificalliance.com">Contact</a></header>
+<section class="hero">
+  <h1>Quiet capacity. Exact standards.</h1>
+  <p>International industrial representation and market access for Latin American mining, energy, infrastructure and industrial sectors.</p>
+</section>
+<section class="gallery">
+  <div class="frame">
+    <img id="shot" src="../assets/hubs-bg.jpg" alt="Fabrication shop floor with structural steel">
+  </div>
+  <p class="caption" id="cap">Shop floor — heavy structural steel, process piping and ASME compliant pressure equipment.</p>
+  <div class="pager">
+    <button type="button" id="prev">Previous</button>
+    <button type="button" id="next">Next</button>
+    <a href="mailto:ashton@transpacificalliance.com">Submit RFP / Project Scope</a>
+  </div>
+</section>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+const frames=[
+  ["../assets/hubs-bg.jpg","Fabrication shop floor with structural steel","Shop floor — heavy structural steel, process piping and ASME compliant pressure equipment."],
+  ["../assets/quality-bg.jpg","Industrial process vessels","Quality governance — inspection credentials across coating, vessels, piping and welding."],
+  ["../assets/hubs-bg-aerial.jpg","Aerial industrial process facility","Jiangsu Province and Guangdong Province — 131,000 square meters of shop floor capacity."],
+  ["../assets/bridge-poster.jpg","City skyline at dusk","Latin American commercial hubs: Panama City, Santiago de Chile, Buenos Aires."]
+];
+let i=0;
+function show(){
+  const f=frames[i];
+  const img=document.getElementById('shot');
+  img.src=f[0]; img.alt=f[1];
+  document.getElementById('cap').textContent=f[2];
+}
+document.getElementById('next').onclick=()=>{i=(i+1)%frames.length; show();};
+document.getElementById('prev').onclick=()=>{i=(i-1+frames.length)%frames.length; show();};
+</script>
+</body>
+</html>

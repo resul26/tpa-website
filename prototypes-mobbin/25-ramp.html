@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>25 Ramp — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:Inter,system-ui,sans-serif;background:#fff;color:#0f172a}
+header{display:flex;justify-content:space-between;padding:1rem 5vw;border-bottom:1px solid #e2e8f0}
+.hero{padding:2.4rem 5vw}
+h1{font-size:clamp(2.1rem,4.5vw,3.5rem);letter-spacing:-.04em;margin:0 0 1rem}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.metrics div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:1rem}
+.metrics strong{display:block;font-size:1.8rem}
+.lime{color:#3f6212;background:#d9f99d;display:inline-block;padding:.1rem .4rem;border-radius:6px}
+.check{max-width:40rem;margin-top:1.4rem}
+.check label{display:flex;gap:.6rem;padding:.55rem 0;border-bottom:1px solid #e2e8f0}
+#ready{margin-top:.8rem;font-weight:700}
+.partners{list-style:none;padding:1rem 5vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners img{height:32px;width:auto}
+footer{padding:1.2rem 5vw;color:#64748b}
+:focus-visible{outline:2px solid #3f6212;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:800px){.metrics{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><strong>Trans-Pacific Alliance</strong><a href="mailto:ashton@transpacificalliance.com">Submit RFP</a></header>
+<section class="hero">
+  <h1>Tender readiness, counted from real work products.</h1>
+  <div class="metrics">
+    <div><strong>20+</strong>Years Oil &amp; Gas / Mining</div>
+    <div><strong>20+</strong>Years chambers</div>
+    <div><strong>131,000 m²</strong>Shop floor</div>
+    <div><strong class="lime">100%</strong>ASME AWS ISO NACE</div>
+  </div>
+  <form class="check" id="ck">
+    <label><input type="checkbox"> Sector identified: Mining, Oil &amp; Gas, Infrastructure, Industrial Facilities, or Energy</label>
+    <label><input type="checkbox"> Hub noted: Panama City, Santiago de Chile, or Buenos Aires</label>
+    <label><input type="checkbox"> Standards named: ASME, AWS, ISO, NACE, or client specification</label>
+    <label><input type="checkbox"> Traceability pack: MTR, PQR/WPS, WPQ, NDT, ITP</label>
+    <label><input type="checkbox"> Commercial contact ready: ashton@transpacificalliance.com</label>
+    <p id="ready">0 of 5 readiness items marked</p>
+  </form>
+</section>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+const form=document.getElementById('ck');
+form.addEventListener('change',()=>{
+  const n=[...form.querySelectorAll('input')].filter(i=>i.checked).length;
+  document.getElementById('ready').textContent=n+' of 5 readiness items marked';
+});
+</script>
+</body>
+</html>

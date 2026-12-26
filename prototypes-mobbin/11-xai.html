@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 xAI — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:"Space Grotesk",system-ui,sans-serif;background:#000;color:#f2f2f2;
+background-image:radial-gradient(ellipse at 50% -10%, rgba(255,255,255,.16), transparent 50%),
+linear-gradient(#111 1px, transparent 1px), linear-gradient(90deg, #111 1px, transparent 1px);
+background-size:auto, 48px 48px, 48px 48px}
+header{display:flex;justify-content:space-between;padding:1.2rem 5vw;border-bottom:1px solid #222}
+header a{color:#fff;text-decoration:none}
+.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:flex-end;padding:4rem 5vw}
+h1{font-size:clamp(3rem,9vw,8rem);line-height:.88;letter-spacing:-.06em;margin:0;font-weight:500}
+.idx{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #222}
+.idx button{background:transparent;color:#fff;border:0;border-right:1px solid #222;padding:1.2rem;text-align:left;cursor:pointer;min-height:120px}
+.idx button[aria-pressed=true]{background:#fff;color:#000}
+#copy{padding:1.5rem 5vw 3rem;max-width:50rem;line-height:1.55}
+.partners{list-style:none;padding:0 5vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners{background:#f2f2f2}
+.partners img{height:32px;width:auto}
+footer{padding:1.2rem 5vw;color:#888;border-top:1px solid #222}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:800px){.idx{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><span>TRANS-PACIFIC ALLIANCE</span><a href="mailto:ashton@transpacificalliance.com">RFP</a></header>
+<section class="hero">
+  <p>International Industrial Representation &amp; Market Access</p>
+  <h1>TPA</h1>
+  <p>Bridging Latin American Industry with Asia’s Manufacturing Capabilities</p>
+</section>
+<div class="idx" id="idx">
+  <button type="button" aria-pressed="true" data-c="Mining & Minerals — structural steelwork, industrial structures and mining infrastructure.">Mining</button>
+  <button type="button" aria-pressed="false" data-c="Oil & Gas — pressure vessels, process-related fabrication and industrial structures, subject to partner capabilities and certifications.">Oil &amp; Gas</button>
+  <button type="button" aria-pressed="false" data-c="Infrastructure — bridges, structural steel and construction components.">Infrastructure</button>
+  <button type="button" aria-pressed="false" data-c="Industrial Facilities — steel fabrication, industrial buildings and modular structures.">Facilities</button>
+  <button type="button" aria-pressed="false" data-c="Energy — selected industrial fabrication and infrastructure packages.">Energy</button>
+</div>
+<p id="copy">Mining &amp; Minerals — structural steelwork, industrial structures and mining infrastructure.</p>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · 20+ years · 131,000 m² · <a href="index.html" style="color:#fff">Gallery</a></footer>
+<script>
+document.querySelectorAll('#idx button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#idx button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    document.getElementById('copy').textContent=b.dataset.c;
+  };
+});
+</script>
+</body>
+</html>

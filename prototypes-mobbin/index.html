@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPA Mobbin Overhaul — 30 prototypes</title>
+<meta name="description" content="Thirty radically distinct landing-page prototypes for Trans-Pacific Alliance, built only from published TPA facts and repo media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:#0f1115;color:#eef1f6}
+header{padding:2rem 5vw 1rem}
+h1{margin:0 0 .4rem;font-size:clamp(1.8rem,4vw,3rem)}
+.lede{max-width:48rem;color:#b7c0ce;line-height:1.5}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem;padding:0 5vw 1.2rem}
+.filters button{border:1px solid #2c3444;background:#171b22;color:#eef1f6;padding:.45rem .75rem;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed=true]{background:#eef1f6;color:#0f1115}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.8rem;padding:0 5vw 2rem}
+.card{display:block;text-decoration:none;color:inherit;background:#171b22;border:1px solid #2c3444;border-radius:14px;padding:1rem;min-height:150px}
+.card:hover{border-color:#8ea0ff}
+.num{font-size:.75rem;letter-spacing:.12em;color:#8ea0ff}
+.card h2{margin:.3rem 0;font-size:1.15rem}
+.card p{margin:0;color:#b7c0ce;font-size:.92rem;line-height:1.4}
+details{margin:0 5vw 2.5rem;background:#171b22;border:1px solid #2c3444;border-radius:14px;padding:1rem 1.1rem}
+summary{cursor:pointer;font-weight:700}
+details a{color:#8ea0ff}
+footer{padding:1.2rem 5vw;color:#8b95a7;font-size:.85rem}
+:focus-visible{outline:2px solid #8ea0ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Trans-Pacific Alliance · 30 overhaul prototypes</h1>
+  <p class="lede">Each page is a standalone landing concept. Facts, numbers, standards, hubs, association marks, and the inbox <a href="mailto:ashton@transpacificalliance.com" style="color:#8ea0ff">ashton@transpacificalliance.com</a> come from the live site. No invented clients, testimonials, or case-study figures.</p>
+</header>
+<div class="filters" id="filters">
+  <button type="button" data-f="all" aria-pressed="true">All</button>
+  <button type="button" data-f="editorial" aria-pressed="false">Editorial &amp; Print</button>
+  <button type="button" data-f="dark" aria-pressed="false">Dark &amp; Precision</button>
+  <button type="button" data-f="atmos" aria-pressed="false">Atmospheric &amp; Gallery</button>
+  <button type="button" data-f="industrial" aria-pressed="false">Industrial &amp; Schematic</button>
+  <button type="button" data-f="interactive" aria-pressed="false">Interactive &amp; Bento</button>
+</div>
+<section class="grid" id="grid">
+  <a class="card" data-c="editorial" href="01-how-and-how.html"><div class="num">01 · HOW+HOW</div><h2>Acid wordmark</h2><p>Cream canvas, giant TPA mark, acid highlight bar, sector switcher.</p></a>
+  <a class="card" data-c="atmos" href="02-mercury.html"><div class="num">02 · Mercury</div><h2>Dusk maritime</h2><p>Full-bleed ship poster, floating dark nav, serif headline, hub accordion.</p></a>
+  <a class="card" data-c="atmos" href="03-ambi.html"><div class="num">03 · Ambi</div><h2>Orbiting spec tiles</h2><p>Soft canvas, floating industrial frames, airy capability cards.</p></a>
+  <a class="card" data-c="editorial" href="04-doordash-design.html"><div class="num">04 · DoorDash Design</div><h2>Forest editorial</h2><p>Cool grey field, monumental green serif, collage layer toggle.</p></a>
+  <a class="card" data-c="dark" href="05-nike-after-dark.html"><div class="num">05 · Nike After Dark</div><h2>Crimson poster</h2><p>Pitch-black stacked hub names, video trigger modal.</p></a>
+  <a class="card" data-c="interactive" href="06-notion.html"><div class="num">06 · Notion</div><h2>Procurement workspace</h2><p>Sage smoke gradient under a tabbed TPA workspace frame.</p></a>
+  <a class="card" data-c="editorial industrial" href="07-stripe-dot-dev.html"><div class="num">07 · Stripe Dot Dev</div><h2>Inline schematics</h2><p>Off-white technical essay with SVG supply-chain callouts.</p></a>
+  <a class="card" data-c="interactive" href="08-exa.html"><div class="num">08 · Exa</div><h2>Cobalt query card</h2><p>Monochrome cobalt hero with a fabrication-scope finder.</p></a>
+  <a class="card" data-c="interactive" href="09-baked-design.html"><div class="num">09 · baked.design</div><h2>Bento from the fold</h2><p>Dense media, metrics, badges, and quick-jump drawers.</p></a>
+  <a class="card" data-c="dark industrial" href="10-akai.html"><div class="num">10 · Akai</div><h2>Control-room nodes</h2><p>Slate operations UI with cyan delivery-chain stages.</p></a>
+  <a class="card" data-c="dark" href="11-xai.html"><div class="num">11 · xAI</div><h2>Cosmic hairline</h2><p>Black grid, monumental TPA mark, sector index.</p></a>
+  <a class="card" data-c="industrial" href="12-traced.html"><div class="num">12 · Traced</div><h2>Lab ledger</h2><p>Clinical sage tables and specimen tags for real credentials.</p></a>
+  <a class="card" data-c="dark interactive" href="13-grok.html"><div class="num">13 · Grok</div><h2>Command router</h2><p>Type or click a fabrication need to route to a published sector.</p></a>
+  <a class="card" data-c="dark industrial" href="14-ethiack.html"><div class="num">14 · Ethiack</div><h2>Phosphor audit</h2><p>Terminal grid and a live QC traceability checklist.</p></a>
+  <a class="card" data-c="editorial" href="15-attio-offsite.html"><div class="num">15 · Attio Offsite</div><h2>Stone dossier</h2><p>Oversized type and five Why-TPA chapter cards.</p></a>
+  <a class="card" data-c="interactive" href="16-agentmail.html"><div class="num">16 · Agentmail</div><h2>RFP payload builder</h2><p>Docs layout with copyable spec JSON and mailto launcher.</p></a>
+  <a class="card" data-c="editorial atmos" href="17-venice.html"><div class="num">17 · Venice</div><h2>Travertine gallery</h2><p>Sun-bleached margins and a quiet photography pager.</p></a>
+  <a class="card" data-c="interactive" href="18-runner.html"><div class="num">18 · Runner</div><h2>Kinetic diagonal</h2><p>Electric blue and coral with a rapid capability switcher.</p></a>
+  <a class="card" data-c="editorial" href="19-wabi.html"><div class="num">19 · Wabi</div><h2>Organic paper</h2><p>Terracotta and olive cards with calm editorial spacing.</p></a>
+  <a class="card" data-c="editorial" href="20-stripe-press.html"><div class="num">20 · Stripe Press</div><h2>Jewel spines</h2><p>Book-publisher TOC and numbered chapter notes.</p></a>
+  <a class="card" data-c="editorial" href="21-varsity.html"><div class="num">21 · Varsity</div><h2>Swiss ledger</h2><p>Thick rules, uppercase metadata, expandable rows.</p></a>
+  <a class="card" data-c="dark" href="22-linear.html"><div class="num">22 · Linear</div><h2>Obsidian timeline</h2><p>Radial beam, translucent borders, fabrication-stage UI.</p></a>
+  <a class="card" data-c="dark" href="23-vercel.html"><div class="num">23 · Vercel</div><h2>Crosshair grid</h2><p>Black-and-white architecture with a shipping-route visual.</p></a>
+  <a class="card" data-c="dark interactive" href="24-raycast.html"><div class="num">24 · Raycast</div><h2>Ember command palette</h2><p>Glass ⌘K browser for published TPA capabilities.</p></a>
+  <a class="card" data-c="interactive" href="25-ramp.html"><div class="num">25 · Ramp</div><h2>Volt checklist</h2><p>White finance canvas, lime metrics, tender-readiness marks.</p></a>
+  <a class="card" data-c="industrial" href="26-teenage-engineering.html"><div class="num">26 · Teenage Engineering</div><h2>Hardware datasheet</h2><p>Warm-grey chassis, numbered switches, signal-orange readout.</p></a>
+  <a class="card" data-c="dark industrial" href="27-anduril.html"><div class="num">27 · Anduril</div><h2>Briefing overlay</h2><p>Defense monochrome with tactical hub coordinates.</p></a>
+  <a class="card" data-c="atmos" href="28-polestar.html"><div class="num">28 · Polestar</div><h2>Studio whitespace</h2><p>Cool silver field, hairline spec dividers, one gold marker.</p></a>
+  <a class="card" data-c="dark" href="29-resend.html"><div class="num">29 · Resend</div><h2>Rim-lit RFP card</h2><p>Dark metallic preview of the real Ashton mailto.</p></a>
+  <a class="card" data-c="dark industrial" href="30-nothing.html"><div class="num">30 · Nothing</div><h2>Dot-matrix blueprint</h2><p>SVG dot type, red marker, toggleable technical overlay.</p></a>
+</section>
+<details>
+  <summary>Autopilot /grill-me decision tree</summary>
+  <p>Full lock document: <a href="GRILL_ME_DECISIONS.md">GRILL_ME_DECISIONS.md</a></p>
+  <ul>
+    <li>Round 1: the live orange / Jakarta / ship-hero formula is conventional; the buyer is a LatAm EPC, oil &amp; gas, mining, and construction procurement lead; visual freedom is complete.</li>
+    <li>Round 2: preserve only published TPA facts, media, association marks, and the real inbox. Re-architect structure freely. Do not invent a four-stage lifecycle; Why-TPA publishes five differentiators.</li>
+    <li>Round 3: no two prototypes share hero layout + palette + typography. Each hero must read differently at 1440×900 and 390×844.</li>
+    <li>Round 4: Google Fonts with system fallbacks, purposeful cubic-bezier motion, prefers-reduced-motion, a working interaction on every page, zero console errors and broken images.</li>
+  </ul>
+</details>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · prototypes only · live site untouched</footer>
+<script>
+const filters=document.getElementById('filters');
+filters.addEventListener('click',e=>{
+  const btn=e.target.closest('button');
+  if(!btn) return;
+  [...filters.children].forEach(b=>b.setAttribute('aria-pressed','false'));
+  btn.setAttribute('aria-pressed','true');
+  const f=btn.dataset.f;
+  document.querySelectorAll('#grid .card').forEach(card=>{
+    card.hidden = f!=='all' && !card.dataset.c.split(' ').includes(f);
+  });
+});
+</script>
+</body>
+</html>

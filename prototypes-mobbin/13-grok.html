@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 Grok — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:#0a0a0a;color:#f5f5f5}
+header{display:flex;justify-content:space-between;padding:1rem 5vw}
+.hero{min-height:82vh;display:grid;place-items:center;padding:2rem 5vw}
+h1{font-size:clamp(2rem,5vw,3.6rem);text-align:center;margin:0 0 1.2rem}
+.bar{width:min(720px,100%);display:flex;border:1px solid #333;background:#141414}
+.bar input{flex:1;background:transparent;border:0;color:#fff;padding:1rem}
+.bar button{border:0;background:#fff;color:#000;padding:0 1rem;cursor:pointer;font-weight:700}
+.sugs{width:min(720px,100%);display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.sugs button{border:1px solid #333;background:#111;color:#ddd;padding:.4rem .7rem;cursor:pointer}
+#out{width:min(720px,100%);margin-top:1rem;border:1px solid #333;padding:1rem;min-height:6rem}
+#out a{color:#fff}
+.partners{list-style:none;padding:1rem 5vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners{background:#f5f5f5}
+.partners img{height:32px;width:auto}
+footer{padding:1.2rem 5vw;color:#888}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><strong>TPA</strong><a href="mailto:ashton@transpacificalliance.com" style="color:#fff">Contact</a></header>
+<section class="hero">
+  <div style="width:min(720px,100%)">
+    <h1>Route a fabrication need.</h1>
+    <form class="bar" id="cmd">
+      <input id="q" placeholder="Type a need: vessels, bridges, mining steel…" autocomplete="off">
+      <button type="submit">Route</button>
+    </form>
+    <div class="sugs">
+      <button type="button" data-q="mining">Mining steel</button>
+      <button type="button" data-q="vessels">Pressure vessels</button>
+      <button type="button" data-q="bridges">Bridges</button>
+      <button type="button" data-q="modular">Modular structures</button>
+    </div>
+    <div id="out">Click a need or type a phrase. Matching uses published TPA sector language only.</div>
+  </div>
+</section>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html" style="color:#fff">Gallery</a></footer>
+<script>
+const answers={
+  mining:"Mining & Minerals — structural steelwork, industrial structures and mining infrastructure.",
+  vessels:"Oil & Gas — pressure vessels, process-related fabrication and industrial structures, subject to partner capabilities and certifications.",
+  bridges:"Infrastructure — bridges, structural steel and construction components.",
+  modular:"Industrial Facilities — steel fabrication, industrial buildings and modular structures.",
+  energy:"Energy — selected industrial fabrication and infrastructure packages."
+};
+function route(v){
+  v=(v||'').toLowerCase();
+  let key='';
+  if(/mine|steel|mineral/.test(v)) key='mining';
+  else if(/vessel|oil|gas|pressure|pipe/.test(v)) key='vessels';
+  else if(/bridge|infra/.test(v)) key='bridges';
+  else if(/modular|building|facilit/.test(v)) key='modular';
+  else if(/energy/.test(v)) key='energy';
+  const out=document.getElementById('out');
+  if(!key){out.innerHTML='No published sector matched. Send the scope to <a href="mailto:ashton@transpacificalliance.com">ashton@transpacificalliance.com</a>.';return;}
+  out.innerHTML=answers[key]+' <a href="mailto:ashton@transpacificalliance.com?subject='+encodeURIComponent('RFP: '+key)+'">Open RFP mailto</a>';
+}
+document.getElementById('cmd').addEventListener('submit',e=>{e.preventDefault(); route(document.getElementById('q').value);});
+document.querySelectorAll('.sugs button').forEach(b=>b.onclick=()=>{document.getElementById('q').value=b.dataset.q; route(b.dataset.q);});
+</script>
+</body>
+</html>

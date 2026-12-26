@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27 Anduril — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:Barlow,system-ui,sans-serif;background:#0a0a0a;color:#f2f2f2}
+.hero{min-height:88vh;position:relative;background:#111 url("../assets/hubs-bg-aerial.jpg") center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35))}
+.inner{position:relative;z-index:1;padding:2rem 5vw;max-width:46rem}
+h1{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(2.2rem,6vw,4.6rem);margin:.4rem 0}
+.coords{display:grid;gap:.45rem;margin-top:1.2rem}
+.coords button{border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;text-align:left;padding:.7rem .8rem;cursor:pointer;font-family:Oswald,sans-serif;letter-spacing:.06em}
+.coords button[aria-pressed=true]{background:#fff;color:#000}
+#brief{margin-top:.8rem}
+.rest{padding:2rem 5vw}
+.partners{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem}
+.partners{background:#f2f2f2;padding:.8rem}
+.partners img{height:32px;width:auto}
+footer{padding:1.2rem 5vw;color:#aaa}
+a{color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="inner">
+    <p>BRIEFING / TRANS-PACIFIC ALLIANCE</p>
+    <h1>LatAm and China corridors</h1>
+    <p>Independent procurement partner connecting Latin American industry with qualified Asian manufacturers.</p>
+    <div class="coords" id="coords">
+      <button type="button" aria-pressed="true" data-b="PANAMA CITY — Central American logistics & commercial gateway">08.98N 79.52W · PANAMA CITY</button>
+      <button type="button" aria-pressed="false" data-b="SANTIAGO DE CHILE — Mining & infrastructure project hub">33.45S 70.67W · SANTIAGO</button>
+      <button type="button" aria-pressed="false" data-b="BUENOS AIRES — Shale oil & gas (Vaca Muerta) & mining hub">34.60S 58.38W · BUENOS AIRES</button>
+      <button type="button" aria-pressed="false" data-b="JIANGSU AND GUANGDONG — 131,000 m² shop floor capacity">JIANGSU / GUANGDONG · FABRICATION</button>
+    </div>
+    <p id="brief">PANAMA CITY — Central American logistics &amp; commercial gateway</p>
+    <p><a href="mailto:ashton@transpacificalliance.com">Submit RFP / Project Scope</a></p>
+  </div>
+</section>
+<section class="rest">
+  <p>Coordinates are public city locations for named hubs. Fabrication capacity is stated only as Jiangsu Province and Guangdong Province, China.</p>
+  <ul class="partners">
+    <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+    <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+    <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+    <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+    <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+    <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+    <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+  </ul>
+</section>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+document.querySelectorAll('#coords button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#coords button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    document.getElementById('brief').textContent=b.dataset.b;
+  };
+});
+</script>
+</body>
+</html>

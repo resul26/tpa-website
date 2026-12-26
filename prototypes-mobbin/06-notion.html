@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 Notion — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:Inter,system-ui,sans-serif;background:#fff;color:#111}
+header{display:flex;justify-content:space-between;padding:1rem 5vw;border-bottom:1px solid #eee}
+header a{text-decoration:none}
+.hero{padding:3.5rem 5vw 5rem;background:radial-gradient(80% 70% at 50% 100%, #cfe8d8 0%, #eef6f0 40%, #fff 75%)}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);letter-spacing:-.04em;max-width:16ch;margin:0 0 1.4rem}
+.frame{background:#fff;border:1px solid #e6e6e6;border-radius:16px;box-shadow:0 24px 60px rgba(20,40,30,.12);overflow:hidden}
+.tabs{display:flex;gap:0;border-bottom:1px solid #eee;background:#fafafa}
+.tabs button{border:0;background:transparent;padding:.85rem 1rem;cursor:pointer;font-weight:600;color:#666}
+.tabs button[aria-selected=true]{color:#111;box-shadow:inset 0 -2px 0 #111}
+.pane{display:none;padding:1.2rem 1.3rem 1.5rem}
+.pane.active{display:block}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{border-bottom:1px solid #eee;text-align:left;padding:.55rem .3rem}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:2.5rem 5vw}
+.partners{list-style:none;padding:0 5vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners img{height:36px;width:auto}
+footer{padding:1.4rem 5vw;color:#666;font-size:.85rem}
+:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:800px){.metrics{grid-template-columns:1fr 1fr}.tabs{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><strong>Trans-Pacific Alliance</strong><a href="mailto:ashton@transpacificalliance.com">Submit RFP</a></header>
+<section class="hero">
+  <h1>The procurement workspace for LatAm fabrication packages.</h1>
+  <p>Independent business-development and procurement partner connecting Latin American industry with qualified Asian manufacturers.</p>
+  <div class="frame">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-pane="scope">Scope</button>
+      <button type="button" role="tab" aria-selected="false" data-pane="qc">Inspection</button>
+      <button type="button" role="tab" aria-selected="false" data-pane="hubs">Hubs</button>
+    </div>
+    <div class="pane active" id="scope" role="tabpanel">
+      <table>
+        <tr><th>Sector</th><th>Manufacturing capabilities</th></tr>
+        <tr><td>Mining &amp; Minerals</td><td>Structural steelwork, industrial structures and mining infrastructure.</td></tr>
+        <tr><td>Oil &amp; Gas</td><td>Pressure vessels, process-related fabrication and industrial structures, subject to partner capabilities and certifications.</td></tr>
+        <tr><td>Infrastructure</td><td>Bridges, structural steel and construction components.</td></tr>
+        <tr><td>Industrial Facilities</td><td>Steel fabrication, industrial buildings and modular structures.</td></tr>
+        <tr><td>Energy</td><td>Selected industrial fabrication and infrastructure packages.</td></tr>
+      </table>
+    </div>
+    <div class="pane" id="qc" role="tabpanel">
+      <p>We resolve specification conflicts, review ITPs, evaluate PQR/WPS and WPQ, and audit quality long before steel is cut.</p>
+      <ul>
+        <li>NACE / AMPP CIP Level 3 — Senior Coating Inspector</li>
+        <li>API 510 — Pressure Vessel Inspector</li>
+        <li>API 570 — Piping Inspector</li>
+        <li>CSWIP 3.2 — Senior Welding Inspector</li>
+        <li>CSWIP RI — Radiographic Interpretation</li>
+        <li>CSWIP AUT — Automated Ultrasonic Testing Data Interpretation</li>
+      </ul>
+    </div>
+    <div class="pane" id="hubs" role="tabpanel">
+      <ul>
+        <li>Panama City — Central American logistics &amp; commercial gateway</li>
+        <li>Santiago de Chile — Mining &amp; infrastructure project hub</li>
+        <li>Buenos Aires — Shale oil &amp; gas (Vaca Muerta) &amp; mining hub</li>
+        <li>Jiangsu Province and Guangdong Province, China — 131,000 m² shop floor capacity</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="metrics">
+  <div><strong>20+</strong><br>Years Oil &amp; Gas / Mining</div>
+  <div><strong>20+</strong><br>Years chambers of commerce</div>
+  <div><strong>4</strong><br>EN · ZH · ES · PT</div>
+  <div><strong>100%</strong><br>ASME · AWS · ISO · NACE</div>
+</div>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+document.querySelectorAll('.tabs button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected','false'));
+    document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+    btn.setAttribute('aria-selected','true');
+    document.getElementById(btn.dataset.pane).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

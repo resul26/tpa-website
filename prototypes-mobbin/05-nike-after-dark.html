@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 Nike After Dark — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img,video{max-width:100%;display:block}
+body{background:#050505;color:#f4f4f4;font-family:"Barlow Condensed",Impact,sans-serif}
+header{display:flex;justify-content:space-between;padding:1rem 4vw;letter-spacing:.16em;text-transform:uppercase}
+header a,header button{color:#f4f4f4;background:none;border:0;text-decoration:none;cursor:pointer;font:inherit;letter-spacing:.16em}
+.hero{padding:2rem 4vw 3rem}
+.stack{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(3.4rem,12vw,9.5rem);line-height:.82;color:#e10600;margin:0;text-transform:uppercase}
+.stack span{display:block}
+.sub{max-width:36rem;font-size:1.25rem;letter-spacing:.04em}
+.row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{border:2px solid #e10600;color:#fff;background:transparent;padding:.7rem 1rem;text-decoration:none;text-transform:uppercase;letter-spacing:.12em;cursor:pointer}
+.btn.fill{background:#e10600}
+section{padding:3rem 4vw;border-top:1px solid #222}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem}
+.grid div{border:1px solid #333;padding:1rem;text-transform:uppercase;letter-spacing:.08em}
+dialog{border:0;padding:0;background:#000;width:min(960px,94vw)}
+dialog video{width:100%;background:#000}
+dialog .close{position:absolute;right:.6rem;top:.6rem;background:#e10600;color:#fff;border:0;padding:.4rem .7rem;cursor:pointer}
+.partners{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem}
+.partners{background:#f4f4f4;padding:1rem;margin:1rem 0}
+.partners img{height:36px;width:auto}
+footer{padding:1.4rem 4vw;color:#888}
+:focus-visible{outline:2px solid #e10600;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <strong>TPA / AFTER DARK</strong>
+  <a href="mailto:ashton@transpacificalliance.com">RFP</a>
+</header>
+<section class="hero">
+  <h1 class="stack">
+    <span>Panama City</span>
+    <span>Santiago</span>
+    <span>Buenos Aires</span>
+    <span>Jiangsu</span>
+    <span>Guangdong</span>
+  </h1>
+  <p class="sub">Mining · Oil &amp; Gas · Infrastructure · Industrial Facilities · Energy. Bridging Latin American industry with Asia’s manufacturing capabilities.</p>
+  <div class="row">
+    <button class="btn fill" type="button" id="openvid">Play corridor film</button>
+    <a class="btn" href="mailto:ashton@transpacificalliance.com">Submit RFP / Project Scope</a>
+  </div>
+</section>
+<section>
+  <div class="grid">
+    <div>20+ years Oil &amp; Gas / Mining</div>
+    <div>20+ years chambers</div>
+    <div>4 languages</div>
+    <div>131,000 m² capacity</div>
+    <div>ASME AWS ISO NACE</div>
+  </div>
+</section>
+<section>
+  <p>Founded by a British Senior QA/QC Specialist. Credentials: NACE / AMPP CIP Level 3, API 510, API 570, CSWIP 3.2, CSWIP RI, CSWIP AUT.</p>
+  <ul class="partners">
+    <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+    <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+    <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+    <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+    <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+    <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+    <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+  </ul>
+</section>
+<dialog id="modal">
+  <button class="close" type="button" id="closevid">Close</button>
+  <video id="film" controls playsinline poster="../assets/hero-poster.jpg">
+    <source src="../assets/hero.mp4" type="video/mp4">
+  </video>
+</dialog>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html" style="color:#ccc">Gallery</a></footer>
+<script>
+const modal=document.getElementById('modal');
+const film=document.getElementById('film');
+document.getElementById('openvid').onclick=()=>{modal.showModal(); film.play().catch(()=>{});};
+document.getElementById('closevid').onclick=()=>{film.pause(); modal.close();};
+modal.addEventListener('close',()=>film.pause());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.open){film.pause(); modal.close();}});
+</script>
+</body>
+</html>

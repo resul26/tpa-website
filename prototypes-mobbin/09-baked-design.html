@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 baked.design — Trans-Pacific Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+img{max-width:100%;display:block}
+body{font-family:Figtree,system-ui,sans-serif;background:#f6f1e8;color:#1c1712}
+header{display:flex;justify-content:space-between;padding:.9rem 3vw;align-items:center}
+h1{font-family:Syne,sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);margin:0}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;padding:0 3vw 1rem}
+.chips a,.chips button{border:1px solid #1c1712;background:#fff;padding:.35rem .7rem;text-decoration:none;color:inherit;cursor:pointer}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:140px;gap:.7rem;padding:0 3vw 2rem}
+.cell{background:#fff;border-radius:18px;overflow:hidden;position:relative;padding:1rem}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cell.span2{grid-column:span 2}
+.cell.span3{grid-column:span 3}
+.cell.tall{grid-row:span 2}
+.cell h2,.cell p,.cell strong{position:relative;z-index:1}
+.shade{position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.light{color:#fff}
+dialog{border:0;border-radius:16px;padding:1.2rem;width:min(480px,92vw)}
+.partners{list-style:none;padding:0 3vw 2rem;display:flex;flex-wrap:wrap;gap:1rem}
+.partners img{height:34px;width:auto}
+footer{padding:1.2rem 3vw;font-size:.85rem}
+:focus-visible{outline:2px solid #c45c26;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:900px){
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .cell.span2,.cell.span3{grid-column:span 2}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>TPA bento index</h1>
+  <a href="mailto:ashton@transpacificalliance.com">Submit RFP</a>
+</header>
+<div class="chips">
+  <a href="#media">Media</a>
+  <a href="#metrics">Metrics</a>
+  <button type="button" data-draw="qc">Inspection badges</button>
+  <button type="button" data-draw="hubs">Hubs</button>
+</div>
+<section class="bento" id="media">
+  <article class="cell span3 tall light"><img src="../assets/hubs-bg.jpg" alt="Fabrication shop floor"><div class="shade"></div><h2>Heavy structural steel</h2><p>Pre-audited Tier 1 Asian fabrication partners.</p></article>
+  <article class="cell span3 light"><img src="../assets/quality-bg.jpg" alt="Process equipment"><div class="shade"></div><h2>ASME pressure equipment</h2></article>
+  <article class="cell span3" id="metrics"><strong>20+</strong><p>Years Oil &amp; Gas / Mining</p></article>
+  <article class="cell span2"><strong>131,000 m²</strong><p>Jiangsu &amp; Guangdong</p></article>
+  <article class="cell span2"><strong>4</strong><p>EN · ZH · ES · PT</p></article>
+  <article class="cell span2"><strong>100%</strong><p>ASME · AWS · ISO · NACE</p></article>
+  <article class="cell span3 light"><img src="../assets/hubs-bg-aerial.jpg" alt="Industrial process facility aerial"><div class="shade"></div><h2>Process capacity</h2></article>
+  <article class="cell span3"><h2>Why TPA</h2><p>Regional market intelligence, manufacturing access, multilingual representation, quality governance, results-driven representation.</p></article>
+</section>
+<ul class="partners">
+  <li><img src="../assets/partners/icha.png" alt="Instituto Chileno del Acero"></li>
+  <li><img src="../assets/partners/ias.png" alt="Instituto Argentino de Seguridad"></li>
+  <li><img src="../assets/partners/camarco.png" alt="Cámara Argentina de la Construcción"></li>
+  <li><img src="../assets/partners/consejo-minero.png" alt="Consejo Minero de Chile"></li>
+  <li><img src="../assets/partners/caem.png" alt="Cámara Argentina de Empresas Mineras"></li>
+  <li><img src="../assets/partners/cnc.png" alt="Cámara Nacional de Comercio, Servicios y Turismo de Chile"></li>
+  <li><img src="../assets/partners/cac-dark.svg" alt="Cámara Argentina de Comercio y Servicios"></li>
+</ul>
+<dialog id="drawer">
+  <form method="dialog"><button>Close</button></form>
+  <div id="dbody"></div>
+</dialog>
+<footer>© TRANS-PACIFIC ALLIANCE 2026 — ALL RIGHTS RESERVED · <a href="index.html">Gallery</a></footer>
+<script>
+const copy={
+  qc:"NACE / AMPP CIP Level 3, API 510, API 570, CSWIP 3.2, CSWIP RI, CSWIP AUT. We review ITPs, PQR/WPS and WPQ before steel is cut.",
+  hubs:"Panama City — logistics gateway. Santiago de Chile — mining & infrastructure. Buenos Aires — Vaca Muerta & mining. Jiangsu and Guangdong — fabrication capacity."
+};
+const drawer=document.getElementById('drawer');
+document.querySelectorAll('[data-draw]').forEach(btn=>{
+  btn.onclick=()=>{document.getElementById('dbody').textContent=copy[btn.dataset.draw]; drawer.showModal();};
+});
+</script>
+</body>
+</html>
