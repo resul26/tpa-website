@@ -26,4 +26,29 @@
     <lastmod>2026-10-14</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://transpacificalliance.com/divisions.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transpacificalliance.com/divisions.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://transpacificalliance.com/divisions-es.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://transpacificalliance.com/divisions-pt.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://transpacificalliance.com/divisions-zh.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://transpacificalliance.com/divisions.html"/>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://transpacificalliance.com/divisions-es.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://transpacificalliance.com/divisions-pt.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://transpacificalliance.com/divisions-zh.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>
