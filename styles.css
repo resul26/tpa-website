@@ -1696,6 +1696,11 @@ html.no-snap .scroll-container { scroll-snap-type: none; }
 @media (min-width: 961px) and (max-width: 1180px) {
   .site-header .header-social .btn-header { display: none; }
 }
+@media (min-width: 1181px) and (max-width: 1360px) {
+  .site-header { gap: 0.75rem; padding: 12px 16px; }
+  .site-header .main-nav { gap: 0.75rem; font-size: 0.82rem; }
+  .site-header .lang-switch li a { padding: 4px 3px; }
+}
 @media (min-width: 961px) and (max-width: 1100px) {
   .site-header { gap: 0.7rem; padding: 12px 16px; }
   .site-header .logo { font-size: 0.98rem; }
@@ -1928,6 +1933,17 @@ html.no-snap .scroll-container { scroll-snap-type: none; }
   .mfr-section { padding: 64px 1.25rem; }
   .mfr-section h2 { margin-bottom: 1.4rem; }
   .mfr-section p { font-size: 0.95rem; }
+}
+
+/* Divisions page — two cards side by side on desktop, stacked on mobile */
+.divisions-grid .why-card {
+  display: flex;
+  flex-direction: column;
+}
+.divisions-grid .cta-row { margin-top: auto; padding-top: 1.5rem; }
+.divisions-grid .why-card .btn { white-space: normal; text-align: center; }
+@media (min-width: 960px) {
+  .divisions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Short phones: the taller hero copy must clear the floating header */
